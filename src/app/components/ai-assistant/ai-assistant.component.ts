@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild, AfterViewChecked, ChangeDetectorRef, NgZone } from '@angular/core';
+import { Component, ElementRef, ViewChild, AfterViewChecked, ChangeDetectorRef, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -13,117 +13,153 @@ interface ChatMessage {
   standalone: true,
   imports: [CommonModule, FormsModule],
   template: `
-    <!-- Floating Minimal Trigger Button -->
-    <div class="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-[150]">
-      <button 
+    <!-- Floating Trigger Button -->
+    <div class="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-[150] flex items-center gap-2.5 group/launcher">
+      <span
+        *ngIf="!isOpen"
+        class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-white dark:bg-[#18181b] border border-[#0a0a0a14] dark:border-[#ffffff14] shadow-md text-[11px] font-medium text-[#171717] dark:text-[#ededed] opacity-0 translate-x-1 pointer-events-none group-hover/launcher:opacity-100 group-hover/launcher:translate-x-0 transition-all duration-150">
+        Ask AI
+      </span>
+      <button
         type="button"
-        (click)="toggleChat()" 
+        (click)="toggleChat()"
         [attr.aria-label]="isOpen ? 'Close AI Assistant' : 'Open AI Assistant'"
         [attr.aria-expanded]="isOpen"
         title="Ask AI Assistant"
-        class="relative w-12 h-12 rounded-full bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 shadow-xl flex items-center justify-center cursor-pointer hover:scale-105 active:scale-95 transition-all duration-200 border border-neutral-700/30 dark:border-neutral-300/30 group">
-        
-        <!-- Subtle Emerald Online Indicator -->
-        <span class="absolute -top-0.5 -right-0.5 w-3 h-3 bg-emerald-500 rounded-full border-2 border-white dark:border-black animate-pulse"></span>
-        
-        <svg *ngIf="!isOpen" class="w-5 h-5 text-[#e5b84b] dark:text-[#9a6b08] transition-transform duration-300 group-hover:rotate-45" viewBox="0 0 24 24" fill="currentColor">
+        class="relative w-12 h-12 rounded-full bg-[#171717] dark:bg-white text-white dark:text-[#171717] shadow-[0_12px_30px_-8px_rgba(0,0,0,0.45)] dark:shadow-[0_12px_30px_-8px_rgba(229,184,75,0.28)] flex items-center justify-center cursor-pointer hover:scale-105 active:scale-90 transition-all duration-150 ease-out border border-[#e5b84b]/40 dark:border-[#9a6b08]/35">
+
+        <!-- Online Indicator -->
+        <span
+          *ngIf="!isOpen"
+          class="absolute -top-0.5 -right-0.5 w-3 h-3 bg-emerald-500 rounded-full border-2 border-[#fafafa] dark:border-[#000000]"
+          aria-hidden="true">
+          <span class="absolute inset-0 rounded-full bg-emerald-500 animate-ping opacity-60"></span>
+        </span>
+
+        <svg
+          *ngIf="!isOpen"
+          class="w-5 h-5 text-[#e5b84b] dark:text-[#9a6b08] transition-transform duration-200 group-hover/launcher:rotate-12"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true">
           <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
         </svg>
         <i *ngIf="isOpen" class="pi pi-times text-sm"></i>
       </button>
     </div>
 
-    <!-- Minimal Chat Popover -->
-    <div *ngIf="isOpen" 
-         class="fixed bottom-[76px] sm:bottom-[82px] right-4 sm:right-6 z-[160] w-[calc(100vw-2rem)] max-w-[380px] h-[min(500px,calc(100dvh-100px))] bg-white/98 dark:bg-[#111113]/98 backdrop-blur-xl border border-[#0a0a0a14] dark:border-[#ffffff14] rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-fade-in-up font-sans">
-      
-      <!-- Minimal Header -->
-      <div class="px-4 py-3 bg-[#f4f4f5] dark:bg-[#18181b] border-b border-[#0a0a0a14] dark:border-[#ffffff14] flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span class="text-xs font-semibold text-neutral-900 dark:text-neutral-100">Saiteja's AI Assistant</span>
-          <span class="text-[9px] font-mono uppercase tracking-wider text-neutral-400 dark:text-neutral-500 ml-1">online</span>
+    <!-- Chat Popover (concentric corners: 22px outer / 12px pad / 10-14px inner, origin-bottom-right) -->
+    <div
+      *ngIf="isOpen"
+      role="dialog"
+      aria-label="Saiteja’s AI Assistant"
+      class="fixed bottom-[76px] sm:bottom-[82px] right-4 sm:right-6 z-[160] w-[calc(100vw-2rem)] max-w-[392px] h-[min(520px,calc(100dvh-100px))] bg-white dark:bg-[#111113] border border-[#0a0a0a1a] dark:border-[#ffffff1a] rounded-[22px] shadow-[0_24px_64px_-16px_rgba(15,23,42,0.28),0_2px_8px_rgba(15,23,42,0.06)] dark:shadow-[0_28px_72px_-16px_rgba(0,0,0,0.85),0_0_0_1px_rgba(255,255,255,0.04)] flex flex-col overflow-hidden animate-fade-in-up font-sans">
+
+      <!-- Header -->
+      <div class="px-4 py-3 bg-[#fafafa] dark:bg-[#161619] border-b border-[#0a0a0a10] dark:border-[#ffffff10] flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="relative w-8 h-8 rounded-full bg-[#171717] dark:bg-white flex items-center justify-center shrink-0 ring-1 ring-[#e5b84b]/40">
+            <svg class="w-4 h-4 text-[#e5b84b] dark:text-[#9a6b08]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+            </svg>
+            <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-[#fafafa] dark:border-[#161619]" aria-hidden="true"></span>
+          </div>
+          <div class="min-w-0">
+            <div class="text-[13px] font-semibold tracking-[-0.01em] text-[#171717] dark:text-[#ededed] truncate">
+              Saiteja&rsquo;s AI
+            </div>
+            <div class="text-[10.5px] text-zinc-500 dark:text-zinc-400 truncate">
+              Online &middot; Ask anything or send mail
+            </div>
+          </div>
         </div>
-        <div class="flex items-center gap-1">
-          <button 
+
+        <div class="flex items-center gap-0.5 shrink-0">
+          <button
             type="button"
-            (click)="clearChat()" 
+            (click)="clearChat()"
             aria-label="Clear chat"
-            title="Clear chat" 
-            class="text-neutral-400 hover:text-red-500 dark:hover:text-red-400 text-xs p-1.5 rounded-md hover:bg-neutral-200/60 dark:hover:bg-neutral-800 transition-colors flex items-center justify-center">
-            <i class="pi pi-trash text-[11px]"></i>
+            title="Clear chat"
+            class="w-8 h-8 rounded-lg text-zinc-400 hover:text-[#9a6b08] dark:hover:text-[#e5b84b] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] active:scale-90 transition-all duration-150 flex items-center justify-center cursor-pointer">
+            <i class="pi pi-trash text-[12px]"></i>
           </button>
-          <button 
+          <button
             type="button"
-            (click)="toggleChat()" 
+            (click)="toggleChat()"
             aria-label="Close chat"
-            title="Close" 
-            class="text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 text-xs p-1.5 rounded-md hover:bg-neutral-200/60 dark:hover:bg-neutral-800 transition-colors flex items-center justify-center">
-            <i class="pi pi-times text-[11px]"></i>
+            title="Close (Esc)"
+            class="w-8 h-8 rounded-lg text-zinc-400 hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] active:scale-90 transition-all duration-150 flex items-center justify-center cursor-pointer">
+            <i class="pi pi-times text-[12px]"></i>
           </button>
         </div>
       </div>
 
       <!-- Messages Area -->
-      <div #scrollContainer class="flex-grow overflow-y-auto p-4 space-y-3 text-xs leading-relaxed">
-        <div *ngFor="let msg of messages" class="flex flex-col" [ngClass]="msg.sender === 'user' ? 'items-end' : 'items-start'">
-          <div class="max-w-[85%] px-3.5 py-2 rounded-xl shadow-sm"
-               [ngClass]="msg.sender === 'user' 
-                 ? 'bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 rounded-br-sm' 
-                 : 'bg-neutral-100 dark:bg-neutral-800/80 text-neutral-800 dark:text-neutral-200 rounded-bl-sm'">
+      <div #scrollContainer class="flex-grow overflow-y-auto px-4 py-3.5 space-y-3 bg-white dark:bg-[#111113]">
+        <div
+          *ngFor="let msg of messages"
+          class="flex flex-col animate-msg-in"
+          [ngClass]="msg.sender === 'user' ? 'items-end origin-bottom-right' : 'items-start origin-bottom-left'">
+          <div
+            class="max-w-[86%] px-3.5 py-2.5 text-[13px] leading-[1.55] break-words"
+            [ngClass]="msg.sender === 'user'
+              ? 'bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-2xl rounded-br-sm shadow-sm'
+              : 'bg-[#f4f4f5] dark:bg-[#18181b] text-[#171717] dark:text-[#ededed] rounded-2xl rounded-bl-sm border border-[#0a0a0a0c] dark:border-[#ffffff0f]'">
             <div [innerHTML]="formatMessage(msg.text)"></div>
           </div>
-          <span class="text-[9px] text-neutral-400 font-mono mt-0.5 px-1">{{ msg.time }}</span>
+          <span class="text-[10px] text-zinc-400 dark:text-zinc-500 font-mono tabular-nums mt-1 px-1">
+            {{ msg.time }}
+          </span>
         </div>
 
-        <div *ngIf="isTyping" class="flex items-start">
-          <div class="bg-neutral-100 dark:bg-neutral-800 px-3 py-2 rounded-xl text-neutral-400 text-xs flex items-center gap-1.5">
+        <div *ngIf="isTyping" class="flex items-start animate-msg-in origin-bottom-left" aria-label="Assistant is typing">
+          <div class="bg-[#f4f4f5] dark:bg-[#18181b] border border-[#0a0a0a0c] dark:border-[#ffffff0f] px-3.5 py-3 rounded-2xl rounded-bl-sm flex items-center gap-1.5">
             <span class="w-1.5 h-1.5 bg-[#b8860b] dark:bg-[#e5b84b] rounded-full animate-bounce"></span>
-            <span class="w-1.5 h-1.5 bg-[#b8860b] dark:bg-[#e5b84b] rounded-full animate-bounce [animation-delay:0.2s]"></span>
-            <span class="w-1.5 h-1.5 bg-[#b8860b] dark:bg-[#e5b84b] rounded-full animate-bounce [animation-delay:0.4s]"></span>
+            <span class="w-1.5 h-1.5 bg-[#b8860b] dark:bg-[#e5b84b] rounded-full animate-bounce [animation-delay:0.15s]"></span>
+            <span class="w-1.5 h-1.5 bg-[#b8860b] dark:bg-[#e5b84b] rounded-full animate-bounce [animation-delay:0.3s]"></span>
           </div>
         </div>
       </div>
 
-      <!-- Quick Suggested Prompts in One Line -->
-      <div *ngIf="messages.length <= 4 && !isTyping" class="px-3 pb-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar touch-pan-x whitespace-nowrap">
-        <button (click)="askQuestion('Who is Saiteja?')" 
-                class="px-2.5 py-1 rounded-full border border-[#0a0a0a14] dark:border-[#ffffff14] text-[10px] text-zinc-600 dark:text-zinc-400 hover:border-[#b8860b] hover:text-[#9a6b08] dark:hover:border-[#e5b84b] dark:hover:text-[#e5b84b] transition-colors shrink-0">
-          Who is Saiteja?
-        </button>
-        <button (click)="askQuestion('What are your projects?')" 
-                class="px-2.5 py-1 rounded-full border border-[#0a0a0a14] dark:border-[#ffffff14] text-[10px] text-zinc-600 dark:text-zinc-400 hover:border-[#b8860b] hover:text-[#9a6b08] dark:hover:border-[#e5b84b] dark:hover:text-[#e5b84b] transition-colors shrink-0">
-          Featured Projects
-        </button>
-        <button (click)="askQuestion('What are his PL/SQL & Java skills?')" 
-                class="px-2.5 py-1 rounded-full border border-[#0a0a0a14] dark:border-[#ffffff14] text-[10px] text-zinc-600 dark:text-zinc-400 hover:border-[#b8860b] hover:text-[#9a6b08] dark:hover:border-[#e5b84b] dark:hover:text-[#e5b84b] transition-colors shrink-0">
-          Technical Skills
-        </button>
-        <button (click)="askQuestion('How can I contact Saiteja?')" 
-                class="px-2.5 py-1 rounded-full border border-[#0a0a0a14] dark:border-[#ffffff14] text-[10px] text-zinc-600 dark:text-zinc-400 hover:border-[#b8860b] hover:text-[#9a6b08] dark:hover:border-[#e5b84b] dark:hover:text-[#e5b84b] transition-colors shrink-0">
-          Contact Info
+      <!-- Quick Action Chips -->
+      <div
+        *ngIf="messages.length <= 4 && !isTyping"
+        class="px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar touch-pan-x whitespace-nowrap border-t border-[#0a0a0a08] dark:border-[#ffffff08] bg-white dark:bg-[#111113] shrink-0">
+        <button
+          *ngFor="let chip of quickChips"
+          type="button"
+          (click)="askQuestion(chip.prompt)"
+          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#f4f4f5] dark:bg-[#18181b] border border-[#0a0a0a12] dark:border-[#ffffff12] text-[11px] font-medium text-zinc-700 dark:text-zinc-300 hover:border-[#b8860b] hover:text-[#9a6b08] dark:hover:border-[#e5b84b] dark:hover:text-[#e5b84b] active:scale-95 transition-all duration-150 shrink-0 cursor-pointer">
+          <i class="pi text-[10px] opacity-75" [ngClass]="chip.icon"></i>
+          <span>{{ chip.label }}</span>
         </button>
       </div>
 
-      <!-- Input Bar -->
-      <div class="p-2.5 bg-[#f4f4f5] dark:bg-[#18181b] border-t border-[#0a0a0a14] dark:border-[#ffffff14] flex items-end gap-1.5">
-        <textarea 
-          #chatInput
-          [(ngModel)]="userInput" 
-          (keydown)="onKeyDown($event)"
-          (input)="adjustHeight()"
-          rows="1"
-          placeholder="What’s on your mind?" 
-          class="flex-grow bg-white dark:bg-[#111113] text-[#171717] dark:text-[#ededed] placeholder-zinc-400 text-base sm:text-xs px-3 py-2 rounded-lg border border-[#0a0a0a14] dark:border-[#ffffff14] focus:outline-none focus:border-[#b8860b] dark:focus:border-[#e5b84b] cursor-text caret-[#b8860b] dark:caret-[#e5b84b] resize-none max-h-24 leading-relaxed font-sans"
-        ></textarea>
-        <button 
-          type="button"
-          (click)="sendMessage()" 
-          aria-label="Send message"
-          [disabled]="!userInput.trim()"
-          class="w-9 h-9 sm:w-8 sm:h-8 rounded-lg bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 flex items-center justify-center disabled:opacity-30 transition-opacity shrink-0 mb-0.5">
-          <i class="pi pi-arrow-up text-xs"></i>
-        </button>
+      <!-- Composer Bar (nested radius: 22px popover -> 12px pad -> 14px box) -->
+      <div class="p-3 bg-[#fafafa] dark:bg-[#161619] border-t border-[#0a0a0a10] dark:border-[#ffffff10] shrink-0">
+        <div class="flex items-end gap-2 bg-white dark:bg-[#111113] border border-[#0a0a0a18] dark:border-[#ffffff18] focus-within:border-[#b8860b] dark:focus-within:border-[#e5b84b] focus-within:ring-2 focus-within:ring-[#e5b84b]/15 rounded-[14px] pl-3.5 pr-1.5 py-1.5 transition-all duration-150">
+          <textarea
+            #chatInput
+            [(ngModel)]="userInput"
+            (keydown)="onKeyDown($event)"
+            (input)="adjustHeight()"
+            rows="1"
+            placeholder="Ask about projects, skills, or send mail..."
+            class="flex-grow bg-transparent border-none outline-none focus:outline-none text-[#171717] dark:text-[#ededed] placeholder-zinc-400 dark:placeholder-zinc-500 text-base sm:text-[13px] py-1 cursor-text caret-[#b8860b] dark:caret-[#e5b84b] resize-none max-h-24 leading-relaxed font-sans"
+          ></textarea>
+          <button
+            type="button"
+            (click)="sendMessage()"
+            aria-label="Send message"
+            [disabled]="!userInput.trim()"
+            class="w-8 h-8 rounded-[10px] bg-[#171717] dark:bg-white text-white dark:text-[#171717] flex items-center justify-center disabled:opacity-25 hover:opacity-85 active:scale-90 transition-all duration-150 shrink-0 cursor-pointer disabled:cursor-not-allowed">
+            <i class="pi pi-arrow-up text-[11px] font-bold"></i>
+          </button>
+        </div>
+        <div class="hidden sm:flex items-center justify-between text-[10px] text-zinc-400 dark:text-zinc-500 font-mono mt-1.5 px-1">
+          <span>Enter to send &middot; Shift+Enter newline</span>
+          <span>Esc to close</span>
+        </div>
       </div>
 
     </div>
@@ -141,31 +177,51 @@ export class AiAssistantComponent implements AfterViewChecked {
   private senderEmail = '';
   private draftMessage = '';
 
+  quickChips = [
+    { label: 'Send Email', icon: 'pi-send', prompt: 'Send mail to Saiteja' },
+    { label: 'Projects', icon: 'pi-folder', prompt: 'What are your projects?' },
+    { label: 'Skills', icon: 'pi-code', prompt: 'What are his PL/SQL & Java skills?' },
+    { label: 'Resume', icon: 'pi-file-pdf', prompt: 'Show me his resume' },
+    { label: 'Contact', icon: 'pi-envelope', prompt: 'How can I contact Saiteja?' },
+    { label: 'About', icon: 'pi-user', prompt: 'Who is Saiteja?' }
+  ];
+
+  private lastMessageCount = 1;
+
   messages: ChatMessage[] = [
     {
       sender: 'ai',
-      text: "Hello! I am Saiteja's AI assistant. Ask me about his projects, Oracle PL/SQL & Java skills, ShipConsole experience, or ask me to send him an email directly.",
+      text: "Hello! I’m Saiteja’s AI assistant. Ask about his projects, skills, or experience — or tap **Send Email** to message him directly.",
       time: this.getCurrentTime()
     }
   ];
 
-  constructor(
-    private cdr: ChangeDetectorRef,
-    private ngZone: NgZone
-  ) {}
+  constructor(private cdr: ChangeDetectorRef) {}
+
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    if (this.isOpen) {
+      this.isOpen = false;
+      this.cdr.detectChanges();
+    }
+  }
 
   ngAfterViewChecked(): void {
-    this.scrollToBottom();
+    if (this.isOpen && (this.messages.length !== this.lastMessageCount || this.isTyping)) {
+      this.lastMessageCount = this.messages.length;
+      this.scrollToBottom();
+    }
   }
 
   clearChat(): void {
     this.messages = [
       {
         sender: 'ai',
-        text: "Hello! I am Saiteja's AI assistant. Ask me about his projects, Oracle PL/SQL & Java skills, ShipConsole experience, or ask me to send him an email directly.",
+        text: "Hello! I’m Saiteja’s AI assistant. Ask about his projects, skills, or experience — or tap **Send Email** to message him directly.",
         time: this.getCurrentTime()
       }
     ];
+    this.lastMessageCount = 1;
     this.emailFlowState = 'idle';
     this.senderEmail = '';
     this.draftMessage = '';

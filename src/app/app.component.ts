@@ -1,4 +1,4 @@
-import { Component, HostListener, Inject, PLATFORM_ID, OnInit, AfterViewInit, OnDestroy, ViewChild, ViewChildren, QueryList, ElementRef, ChangeDetectorRef } from '@angular/core';
+import { Component, HostListener, Inject, PLATFORM_ID, NgZone, OnInit, AfterViewInit, OnDestroy, ViewChild, ViewChildren, QueryList, ElementRef, ChangeDetectorRef } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HeroComponent } from './components/hero/hero.component';
@@ -206,7 +206,7 @@ interface NavItem {
       <div *ngIf="isSearchOpen" class="fixed inset-0 z-[150] flex items-start justify-center pt-[10vh] sm:pt-[15vh] px-4">
         <div class="absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity" (click)="closeSearch()"></div>
         
-        <div class="relative w-full max-w-xl bg-white dark:bg-[#111113] border border-[#0a0a0a14] dark:border-[#ffffff14] rounded-2xl shadow-[0_24px_64px_-16px_rgba(15,23,42,0.28),0_2px_6px_rgba(15,23,42,0.08)] dark:shadow-[0_28px_72px_-16px_rgba(0,0,0,0.82)] overflow-hidden flex flex-col max-h-[80dvh] sm:max-h-[70vh] font-sans">
+        <div class="relative w-full max-w-xl bg-white dark:bg-[#111113] border border-[#0a0a0a14] dark:border-[#ffffff14] rounded-2xl shadow-[0_24px_64px_-16px_rgba(15,23,42,0.28),0_2px_6px_rgba(15,23,42,0.08)] dark:shadow-[0_28px_72px_-16px_rgba(0,0,0,0.82)] overflow-hidden flex flex-col max-h-[80dvh] sm:max-h-[70vh] animate-modal-in font-sans">
           
           <div class="flex items-center px-4 py-3 border-b border-[#0a0a0a14] dark:border-[#ffffff14] focus-within:border-zinc-400 dark:focus-within:border-zinc-600 transition-colors">
             <i class="pi pi-search text-zinc-400 mr-2.5 text-sm"></i>
@@ -219,7 +219,7 @@ interface NavItem {
               class="w-full bg-transparent border-none outline-none focus:outline-none text-[#171717] dark:text-[#ededed] text-base sm:text-sm placeholder-zinc-400 cursor-text caret-[#171717] dark:caret-white" 
               autofocus
             >
-            <button type="button" (click)="closeSearch()" class="text-[11px] font-mono px-1.5 py-0.5 bg-[#f4f4f5] dark:bg-[#18181b] text-zinc-500 rounded shrink-0">ESC</button>
+            <button type="button" (click)="closeSearch()" aria-label="Close search" class="text-[11px] font-mono px-1.5 py-0.5 bg-[#f4f4f5] dark:bg-[#18181b] text-zinc-500 rounded active:scale-95 transition-transform shrink-0 cursor-pointer">ESC</button>
           </div>
 
           <div class="p-4 overflow-y-auto space-y-3">
@@ -279,11 +279,16 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   indicatorWidth = 0;
   indicatorReady = false;
 
-  private scrollSpyObserver?: IntersectionObserver;
+  private scrollRevealObserver?: IntersectionObserver;
+  private scrollRafId: number | null = null;
   private isClickScrolling = false;
   private clickScrollTimer?: ReturnType<typeof setTimeout>;
-  private resizeHandler = () => this.updateIndicator();
-  private scrollHandler = () => this.handleScrollSpyEdgeCases();
+  private resizeHandler = () => {
+    this.updateActiveSectionFromScroll();
+    this.updateIndicator();
+  };
+  private scrollHandler = () => this.scheduleScrollSpy();
+  private userInterruptScrollHandler = () => this.cancelClickScrollLock();
 
   quickPrompts = [
     'Featured Projects',
@@ -417,7 +422,8 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private ngZone: NgZone
   ) { }
 
   ngOnInit() {
@@ -446,28 +452,32 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   ngAfterViewInit(): void {
     if (isPlatformBrowser(this.platformId)) {
       this.initScrollReveal();
-      this.initScrollSpy();
 
-      // Measure initial sliding pill position without animating from 0
-      setTimeout(() => {
+      // Sync active section immediately (handles refreshes mid-page or #hash loads)
+      requestAnimationFrame(() => {
+        this.updateActiveSectionFromScroll(false);
         this.updateIndicator(true);
         requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            this.indicatorReady = true;
-            this.cdr.detectChanges();
-          });
+          this.indicatorReady = true;
+          this.cdr.detectChanges();
         });
-      }, 60);
+      });
 
       // Re-measure after web fonts load for crisp pill width
       if ((document as Document & { fonts?: FontFaceSet }).fonts?.ready) {
         (document as Document & { fonts?: FontFaceSet }).fonts!.ready.then(() => {
-          this.updateIndicator(false);
+          this.updateActiveSectionFromScroll(false);
+          this.updateIndicator(true);
         });
       }
 
-      window.addEventListener('resize', this.resizeHandler, { passive: true });
-      window.addEventListener('scroll', this.scrollHandler, { passive: true });
+      // Run scroll listeners outside Angular zone for smooth 60fps tracking
+      this.ngZone.runOutsideAngular(() => {
+        window.addEventListener('resize', this.resizeHandler, { passive: true });
+        window.addEventListener('scroll', this.scrollHandler, { passive: true });
+        window.addEventListener('wheel', this.userInterruptScrollHandler, { passive: true });
+        window.addEventListener('touchmove', this.userInterruptScrollHandler, { passive: true });
+      });
     }
   }
 
@@ -475,7 +485,12 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     if (isPlatformBrowser(this.platformId)) {
       window.removeEventListener('resize', this.resizeHandler);
       window.removeEventListener('scroll', this.scrollHandler);
-      this.scrollSpyObserver?.disconnect();
+      window.removeEventListener('wheel', this.userInterruptScrollHandler);
+      window.removeEventListener('touchmove', this.userInterruptScrollHandler);
+      this.scrollRevealObserver?.disconnect();
+      if (this.scrollRafId !== null) {
+        cancelAnimationFrame(this.scrollRafId);
+      }
       if (this.clickScrollTimer) {
         clearTimeout(this.clickScrollTimer);
       }
@@ -488,63 +503,77 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
       return;
     }
 
-    const observer = new IntersectionObserver((entries) => {
+    this.scrollRevealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
+          this.scrollRevealObserver?.unobserve(entry.target);
         }
       });
     }, {
       root: null,
-      threshold: 0.08,
-      rootMargin: '0px 0px -40px 0px'
+      threshold: 0.04,
+      rootMargin: '0px 0px -16px 0px'
     });
 
-    setTimeout(() => {
-      document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
-    }, 60);
+    requestAnimationFrame(() => {
+      document.querySelectorAll('.scroll-reveal').forEach(el => {
+        this.scrollRevealObserver?.observe(el);
+      });
+    });
   }
 
-  private initScrollSpy(): void {
-    if (typeof IntersectionObserver === 'undefined') return;
+  private scheduleScrollSpy(): void {
+    if (this.scrollRafId !== null) return;
+    this.scrollRafId = requestAnimationFrame(() => {
+      this.scrollRafId = null;
+      this.updateActiveSectionFromScroll();
+    });
+  }
 
-    this.scrollSpyObserver = new IntersectionObserver((entries) => {
-      if (this.isClickScrolling) return;
-
-      const visible = entries
-        .filter(e => e.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-      if (visible.length > 0) {
-        const id = visible[0].target.id;
-        if (id && id !== this.activeSection) {
-          this.setActive(id);
-          this.cdr.detectChanges();
-        }
+  private cancelClickScrollLock(): void {
+    if (this.isClickScrolling) {
+      this.isClickScrolling = false;
+      if (this.clickScrollTimer) {
+        clearTimeout(this.clickScrollTimer);
+        this.clickScrollTimer = undefined;
       }
-    }, {
-      root: null,
-      rootMargin: '-28% 0px -55% 0px',
-      threshold: [0, 0.15, 0.35, 0.6]
-    });
-
-    document.querySelectorAll('main > *[id]').forEach(el => {
-      this.scrollSpyObserver?.observe(el);
-    });
+      this.scheduleScrollSpy();
+    }
   }
 
-  private handleScrollSpyEdgeCases(): void {
+  /** Geometric scroll-spy: immune to tall sections, fast scrolling, and partial IntersectionObserver updates. */
+  private updateActiveSectionFromScroll(runInZone = true): void {
     if (this.isClickScrolling) return;
 
     const scrollY = window.scrollY;
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    let nextId = 'home';
 
-    if (scrollY < 80 && this.activeSection !== 'home') {
-      this.setActive('home');
-      this.cdr.detectChanges();
-    } else if (maxScroll > 0 && scrollY >= maxScroll - 60 && this.activeSection !== 'contact') {
-      this.setActive('contact');
-      this.cdr.detectChanges();
+    if (scrollY < 80) {
+      nextId = 'home';
+    } else if (maxScroll > 0 && scrollY >= maxScroll - 40) {
+      nextId = 'contact';
+    } else {
+      const anchorY = scrollY + Math.min(window.innerHeight * 0.35, 280);
+      const sections = document.querySelectorAll<HTMLElement>('main > *[id]');
+      sections.forEach(section => {
+        const top = section.getBoundingClientRect().top + scrollY;
+        if (top <= anchorY && section.id) {
+          nextId = section.id;
+        }
+      });
+    }
+
+    if (nextId !== this.activeSection) {
+      if (runInZone) {
+        this.ngZone.run(() => {
+          this.setActive(nextId);
+          this.cdr.detectChanges();
+        });
+      } else {
+        this.setActive(nextId);
+      }
     }
   }
 
@@ -629,7 +658,8 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
       }
       this.clickScrollTimer = setTimeout(() => {
         this.isClickScrolling = false;
-      }, 850);
+        this.updateActiveSectionFromScroll();
+      }, 700);
 
       const el = document.querySelector(`main > #${section}`) || document.getElementById(section);
       if (el) {

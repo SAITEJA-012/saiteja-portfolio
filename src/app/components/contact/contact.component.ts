@@ -48,7 +48,7 @@ import { FormsModule } from '@angular/forms';
                   (click)="copyEmail()"
                   [attr.aria-label]="copied ? 'Email copied' : 'Copy email'"
                   [title]="copied ? 'Copied!' : 'Copy email'"
-                  class="p-1.5 rounded-md border border-[#0a0a0a1f] dark:border-[#1e293b] hover:border-[#e5b84b] text-zinc-600 dark:text-zinc-300 transition-colors inline-flex items-center justify-center cursor-pointer"
+                  class="p-1.5 rounded-md border border-[#0a0a0a1f] dark:border-[#1e293b] hover:border-[#e5b84b] text-zinc-600 dark:text-zinc-300 active:scale-90 transition-all duration-150 inline-flex items-center justify-center cursor-pointer"
                 >
                   <i class="pi text-[11px]" [ngClass]="copied ? 'pi-check text-emerald-500' : 'pi-copy'"></i>
                 </button>
@@ -156,6 +156,7 @@ import { FormsModule } from '@angular/forms';
 
                 <!-- Live Status Comment -->
                 <div class="text-xs pt-1"
+                     aria-live="polite"
                      [ngClass]="{
                        'text-[#f8fafc]': status === 'idle',
                        'text-[#facc15]': status === 'sending',

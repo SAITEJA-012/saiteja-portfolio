@@ -142,7 +142,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
                     &#10003;
                   </span>
                   <div class="text-[9.5px] sm:text-[10.5px] leading-tight text-[#15121a]">
-                    <div class="font-medium opacity-80">Lets build something!</div>
+                    <div class="font-medium opacity-80">Let&rsquo;s build something!</div>
                     <div class="font-extrabold text-[10.5px] sm:text-[11.5px]">Together.</div>
                   </div>
                 </div>

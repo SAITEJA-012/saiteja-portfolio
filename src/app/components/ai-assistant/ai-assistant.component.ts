@@ -20,10 +20,10 @@ interface ChatMessage {
         title="Ask AI Assistant"
         class="w-12 h-12 rounded-full bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 shadow-xl flex items-center justify-center cursor-pointer hover:scale-105 active:scale-95 transition-all duration-200 border border-neutral-700/30 dark:border-neutral-300/30 group">
         
-        <!-- Subtle Gold Online Indicator -->
-        <span class="absolute -top-0.5 -right-0.5 w-3 h-3 bg-[#b38e2e] dark:bg-[#dfc378] rounded-full border-2 border-white dark:border-black animate-pulse"></span>
+        <!-- Subtle Emerald Online Indicator (parthh.in) -->
+        <span class="absolute -top-0.5 -right-0.5 w-3 h-3 bg-emerald-500 rounded-full border-2 border-white dark:border-black animate-pulse"></span>
         
-        <svg *ngIf="!isOpen" class="w-5 h-5 text-[#dfc378] dark:text-[#b38e2e] transition-transform duration-300 group-hover:rotate-45" viewBox="0 0 24 24" fill="currentColor">
+        <svg *ngIf="!isOpen" class="w-5 h-5 text-[#fb7185] dark:text-[#e11d48] transition-transform duration-300 group-hover:rotate-45" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
         </svg>
         <i *ngIf="isOpen" class="pi pi-times text-sm"></i>
@@ -32,12 +32,12 @@ interface ChatMessage {
 
     <!-- Minimal Chat Popover -->
     <div *ngIf="isOpen" 
-         class="fixed bottom-[80px] right-4 sm:right-6 z-[160] w-[320px] sm:w-[380px] h-[500px] bg-white/98 dark:bg-[#121212]/98 backdrop-blur-xl border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-fade-in-up font-sans">
+         class="fixed bottom-[80px] right-4 sm:right-6 z-[160] w-[320px] sm:w-[380px] h-[500px] bg-white/98 dark:bg-[#111113]/98 backdrop-blur-xl border border-[#0a0a0a14] dark:border-[#ffffff14] rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-fade-in-up font-sans">
       
       <!-- Minimal Header -->
-      <div class="px-4 py-3 bg-neutral-50 dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
+      <div class="px-4 py-3 bg-[#f4f4f5] dark:bg-[#18181b] border-b border-[#0a0a0a14] dark:border-[#ffffff14] flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-[#b38e2e] dark:bg-[#dfc378] animate-pulse"></span>
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           <span class="text-xs font-semibold text-neutral-900 dark:text-neutral-100">Saiteja's AI Assistant</span>
           <span class="text-[9px] font-mono uppercase tracking-wider text-neutral-400 dark:text-neutral-500 ml-1">online</span>
         </div>
@@ -71,9 +71,9 @@ interface ChatMessage {
 
         <div *ngIf="isTyping" class="flex items-start">
           <div class="bg-neutral-100 dark:bg-neutral-800 px-3 py-2 rounded-xl text-neutral-400 text-xs flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 bg-[#b38e2e] rounded-full animate-bounce"></span>
-            <span class="w-1.5 h-1.5 bg-[#b38e2e] rounded-full animate-bounce [animation-delay:0.2s]"></span>
-            <span class="w-1.5 h-1.5 bg-[#b38e2e] rounded-full animate-bounce [animation-delay:0.4s]"></span>
+            <span class="w-1.5 h-1.5 bg-[#f43f5e] rounded-full animate-bounce"></span>
+            <span class="w-1.5 h-1.5 bg-[#f43f5e] rounded-full animate-bounce [animation-delay:0.2s]"></span>
+            <span class="w-1.5 h-1.5 bg-[#f43f5e] rounded-full animate-bounce [animation-delay:0.4s]"></span>
           </div>
         </div>
       </div>
@@ -81,25 +81,25 @@ interface ChatMessage {
       <!-- Quick Suggested Prompts in One Line -->
       <div *ngIf="messages.length <= 4 && !isTyping" class="px-3 pb-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap">
         <button (click)="askQuestion('Who is Saiteja?')" 
-                class="px-2.5 py-1 rounded-full border border-neutral-200 dark:border-neutral-800 text-[10px] text-neutral-600 dark:text-neutral-400 hover:border-[#b38e2e] hover:text-[#b38e2e] transition-colors shrink-0">
+                class="px-2.5 py-1 rounded-full border border-[#0a0a0a14] dark:border-[#ffffff14] text-[10px] text-zinc-600 dark:text-zinc-400 hover:border-[#f43f5e] hover:text-[#e11d48] dark:hover:text-[#fb7185] transition-colors shrink-0">
           Who is Saiteja?
         </button>
         <button (click)="askQuestion('What are your projects?')" 
-                class="px-2.5 py-1 rounded-full border border-neutral-200 dark:border-neutral-800 text-[10px] text-neutral-600 dark:text-neutral-400 hover:border-[#b38e2e] hover:text-[#b38e2e] transition-colors shrink-0">
+                class="px-2.5 py-1 rounded-full border border-[#0a0a0a14] dark:border-[#ffffff14] text-[10px] text-zinc-600 dark:text-zinc-400 hover:border-[#f43f5e] hover:text-[#e11d48] dark:hover:text-[#fb7185] transition-colors shrink-0">
           Featured Projects
         </button>
         <button (click)="askQuestion('What are his PL/SQL & Java skills?')" 
-                class="px-2.5 py-1 rounded-full border border-neutral-200 dark:border-neutral-800 text-[10px] text-neutral-600 dark:text-neutral-400 hover:border-[#b38e2e] hover:text-[#b38e2e] transition-colors shrink-0">
+                class="px-2.5 py-1 rounded-full border border-[#0a0a0a14] dark:border-[#ffffff14] text-[10px] text-zinc-600 dark:text-zinc-400 hover:border-[#f43f5e] hover:text-[#e11d48] dark:hover:text-[#fb7185] transition-colors shrink-0">
           Technical Skills
         </button>
         <button (click)="askQuestion('How can I contact Saiteja?')" 
-                class="px-2.5 py-1 rounded-full border border-neutral-200 dark:border-neutral-800 text-[10px] text-neutral-600 dark:text-neutral-400 hover:border-[#b38e2e] hover:text-[#b38e2e] transition-colors shrink-0">
+                class="px-2.5 py-1 rounded-full border border-[#0a0a0a14] dark:border-[#ffffff14] text-[10px] text-zinc-600 dark:text-zinc-400 hover:border-[#f43f5e] hover:text-[#e11d48] dark:hover:text-[#fb7185] transition-colors shrink-0">
           Contact Info
         </button>
       </div>
 
       <!-- Input Bar -->
-      <div class="p-2.5 bg-neutral-50 dark:bg-neutral-900 border-t border-neutral-200 dark:border-neutral-800 flex items-end gap-1.5">
+      <div class="p-2.5 bg-[#f4f4f5] dark:bg-[#18181b] border-t border-[#0a0a0a14] dark:border-[#ffffff14] flex items-end gap-1.5">
         <textarea 
           #chatInput
           [(ngModel)]="userInput" 
@@ -107,7 +107,7 @@ interface ChatMessage {
           (input)="adjustHeight()"
           rows="1"
           placeholder="What’s on your mind?" 
-          class="flex-grow bg-white dark:bg-[#181818] text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 text-xs px-3 py-2 rounded-lg border border-neutral-200 dark:border-neutral-700 focus:outline-none focus:border-[#b38e2e] dark:focus:border-[#dfc378] cursor-text caret-[#b38e2e] resize-none max-h-24 leading-relaxed font-sans"
+          class="flex-grow bg-white dark:bg-[#111113] text-[#171717] dark:text-[#ededed] placeholder-zinc-400 text-xs px-3 py-2 rounded-lg border border-[#0a0a0a14] dark:border-[#ffffff14] focus:outline-none focus:border-[#f43f5e] dark:focus:border-[#fb7185] cursor-text caret-[#f43f5e] resize-none max-h-24 leading-relaxed font-sans"
         ></textarea>
         <button 
           (click)="sendMessage()" 
@@ -361,25 +361,38 @@ export class AiAssistantComponent implements AfterViewChecked {
 
   private async sendEmailToSaiteja(senderEmail: string, content: string): Promise<boolean> {
     try {
-      const res = await fetch('https://formsubmit.co/ajax/saitejaa.connect@gmail.com', {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
         body: JSON.stringify({
+          access_key: '6280c4f8-71bc-4310-a217-2ba7732141a4',
+          from_name: 'Saiteja Portfolio AI Assistant',
+          subject: `New Portfolio Message from ${senderEmail}`,
           name: `Portfolio Visitor (${senderEmail})`,
           email: senderEmail,
-          _subject: `New Portfolio Message from ${senderEmail}`,
-          message: content,
-          _replyto: senderEmail
+          replyto: senderEmail,
+          message: content
         })
       });
-      return res.ok;
+      const data = await res.json().catch(() => ({} as { success?: boolean }));
+      return res.ok && !!data.success;
     } catch (e) {
-      console.warn('Formsubmit notification notice:', e);
+      console.warn('Web3Forms notification notice:', e);
       return false;
     }
+  }
+
+  private formatEmailDispatchReply(sent: boolean, email: string, message: string, successBody: string): string {
+    if (sent) {
+      return successBody;
+    }
+    return `⚠️ **Couldn't Send Email Right Now**\n\n` +
+           `There was a problem delivering your message from **${email}** via the email service. Nothing was lost — your message was:\n` +
+           `• "${message}"\n\n` +
+           `Please try again shortly or reach Saiteja directly at [saitejaa.connect@gmail.com](mailto:saitejaa.connect@gmail.com) or WhatsApp +91 8309229402.`;
   }
 
   private async processUserMessage(rawText: string): Promise<string> {
@@ -411,15 +424,20 @@ export class AiAssistantComponent implements AfterViewChecked {
         const cleanedMessage = text.replace(foundEmail, '').trim();
         if (cleanedMessage) {
           // User provided both email and message in this turn
-          await this.sendEmailToSaiteja(foundEmail, cleanedMessage);
+          const sent = await this.sendEmailToSaiteja(foundEmail, cleanedMessage);
           this.emailFlowState = 'idle';
           this.senderEmail = '';
           this.draftMessage = '';
-          return `✅ **Email Dispatched to Saiteja!**\n\n` +
-                 `I have sent your message to Saiteja at **saitejaa.connect@gmail.com** on behalf of **${foundEmail}**.\n\n` +
-                 `• **Your Message:** "${cleanedMessage}"\n` +
-                 `• **Reply-To:** ${foundEmail}\n\n` +
-                 `He will review it and reply directly to your email shortly!`;
+          return this.formatEmailDispatchReply(
+            sent,
+            foundEmail,
+            cleanedMessage,
+            `✅ **Email Dispatched to Saiteja!**\n\n` +
+            `I have sent your message to Saiteja at **saitejaa.connect@gmail.com** on behalf of **${foundEmail}**.\n\n` +
+            `• **Your Message:** "${cleanedMessage}"\n` +
+            `• **Reply-To:** ${foundEmail}\n\n` +
+            `He will review it and reply directly to your email shortly!`
+          );
         } else {
           // User provided only the email
           this.senderEmail = foundEmail;
@@ -439,30 +457,40 @@ export class AiAssistantComponent implements AfterViewChecked {
     if (this.emailFlowState === 'awaiting_message') {
       const email = this.senderEmail;
       const message = text;
-      await this.sendEmailToSaiteja(email, message);
+      const sent = await this.sendEmailToSaiteja(email, message);
       this.emailFlowState = 'idle';
       this.senderEmail = '';
       this.draftMessage = '';
-      return `✅ **Email Dispatched to Saiteja!**\n\n` +
-             `I have delivered your message to Saiteja at **saitejaa.connect@gmail.com** from **${email}**.\n\n` +
-             `• **Your Message:** "${message}"\n` +
-             `• **Status:** Successfully sent\n\n` +
-             `He will review it and reply directly to **${email}**!`;
+      return this.formatEmailDispatchReply(
+        sent,
+        email,
+        message,
+        `✅ **Email Dispatched to Saiteja!**\n\n` +
+        `I have delivered your message to Saiteja at **saitejaa.connect@gmail.com** from **${email}**.\n\n` +
+        `• **Your Message:** "${message}"\n` +
+        `• **Status:** Successfully sent\n\n` +
+        `He will review it and reply directly to **${email}**!`
+      );
     }
 
     if (this.emailFlowState === 'awaiting_email') {
       if (foundEmail) {
         const email = foundEmail;
         const message = this.draftMessage || 'Connection inquiry via Portfolio AI Assistant';
-        await this.sendEmailToSaiteja(email, message);
+        const sent = await this.sendEmailToSaiteja(email, message);
         this.emailFlowState = 'idle';
         this.senderEmail = '';
         this.draftMessage = '';
-        return `✅ **Email Dispatched to Saiteja!**\n\n` +
-               `I have sent your message to Saiteja at **saitejaa.connect@gmail.com** on behalf of **${email}**.\n\n` +
-               `• **Your Message:** "${message}"\n` +
-               `• **Reply-To:** ${email}\n\n` +
-               `He will review it and reply directly to **${email}** shortly!`;
+        return this.formatEmailDispatchReply(
+          sent,
+          email,
+          message,
+          `✅ **Email Dispatched to Saiteja!**\n\n` +
+          `I have sent your message to Saiteja at **saitejaa.connect@gmail.com** on behalf of **${email}**.\n\n` +
+          `• **Your Message:** "${message}"\n` +
+          `• **Reply-To:** ${email}\n\n` +
+          `He will review it and reply directly to **${email}** shortly!`
+        );
       } else {
         return `I couldn't detect a valid email address. Please share **your email address** (e.g. yourname@domain.com) so Saiteja can get back to you! *(or type 'contact' to view his details)*`;
       }
@@ -473,11 +501,16 @@ export class AiAssistantComponent implements AfterViewChecked {
       if (foundEmail) {
         const cleanedMessage = text.replace(foundEmail, '').trim();
         const finalMessage = cleanedMessage || 'Direct inquiry via AI Assistant';
-        await this.sendEmailToSaiteja(foundEmail, finalMessage);
-        return `✅ **Email Sent to Saiteja!**\n\n` +
-               `I have sent your message to Saiteja at **saitejaa.connect@gmail.com** from **${foundEmail}**.\n\n` +
-               `• **Message:** "${finalMessage}"\n\n` +
-               `He will reply to your email shortly!`;
+        const sent = await this.sendEmailToSaiteja(foundEmail, finalMessage);
+        return this.formatEmailDispatchReply(
+          sent,
+          foundEmail,
+          finalMessage,
+          `✅ **Email Sent to Saiteja!**\n\n` +
+          `I have sent your message to Saiteja at **saitejaa.connect@gmail.com** from **${foundEmail}**.\n\n` +
+          `• **Message:** "${finalMessage}"\n\n` +
+          `He will reply to your email shortly!`
+        );
       } else {
         this.emailFlowState = 'awaiting_email_and_message';
         return `I would be happy to send an email directly to Saiteja for you! ✉️\n\n` +
@@ -490,10 +523,15 @@ export class AiAssistantComponent implements AfterViewChecked {
 
     // 3. User provides an email address spontaneously
     if (foundEmail && (q.includes('send') || q.includes('hire') || q.includes('contact') || q.includes('connect') || q.includes('message') || q.includes('meet') || q.includes('job') || q.includes('opportunity'))) {
-      const cleanedMessage = text.replace(foundEmail, '').trim();
-      await this.sendEmailToSaiteja(foundEmail, cleanedMessage || 'Connection request via Portfolio AI Assistant');
-      return `✅ **Email Dispatched to Saiteja!**\n\n` +
-             `I've delivered your message to Saiteja at **saitejaa.connect@gmail.com** from **${foundEmail}**. He will review and reply directly to your inbox!`;
+      const cleanedMessage = text.replace(foundEmail, '').trim() || 'Connection request via Portfolio AI Assistant';
+      const sent = await this.sendEmailToSaiteja(foundEmail, cleanedMessage);
+      return this.formatEmailDispatchReply(
+        sent,
+        foundEmail,
+        cleanedMessage,
+        `✅ **Email Dispatched to Saiteja!**\n\n` +
+        `I've delivered your message to Saiteja at **saitejaa.connect@gmail.com** from **${foundEmail}**. He will review and reply directly to your inbox!`
+      );
     }
 
     // 4. Default portfolio knowledge routing
@@ -515,8 +553,20 @@ export class AiAssistantComponent implements AfterViewChecked {
 
   formatMessage(text: string): string {
     if (!text) return '';
-    return text
-      .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-[#b38e2e] dark:text-[#dfc378] underline underline-offset-2 hover:opacity-80">$1</a>')
+    const escaped = text
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+    return escaped
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (match, label: string, url: string) => {
+        if (/^(https?:\/\/|mailto:|assets\/)/i.test(url)) {
+          return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="text-[#e11d48] dark:text-[#fb7185] underline underline-offset-2 hover:opacity-80">${label}</a>`;
+        }
+        return match;
+      })
       .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
       .replace(/\*(.*?)\*/g, '<em>$1</em>')
       .replace(/\n/g, '<br/>');
@@ -611,20 +661,22 @@ export class AiAssistantComponent implements AfterViewChecked {
     }
 
     // 6. Experience / ShipConsole / Internship / Job / Career
-    if (q.includes('experience') || q.includes('shipconsole') || q.includes('job') || q.includes('intern') || q.includes('company') || q.includes('role') || q.includes('work') || q.includes('qspiders') || q.includes('career')) {
+    if (q.includes('experience') || q.includes('shipconsole') || q.includes('job') || q.includes('intern') || q.includes('company') || q.includes('role') || q.includes('work') || q.includes('qspiders') || q.includes('techoctanet') || q.includes('career')) {
       return "💼 **Professional Experience:**\n\n" +
              "• **Database Developer at ShipConsole** (Feb 2026 – Present, Hyderabad):\n" +
              "  Leading Oracle ERP database operations, writing robust PL/SQL packages, and executing zero-downtime AWS RDS cloud migrations.\n" +
              "• **Software Engineering Intern at ShipConsole** (Nov 2025 – Jan 2026):\n" +
              "  Built optimized SQL procedures and earned a full-time conversion offer.\n" +
-             "• **Java Full Stack Trainee at QSpiders** (Jul 2025 – Oct 2025):\n" +
-             "  Intensive training in Java 17, Spring Boot, MySQL, and full-stack architecture.";
+             "• **Java Full Stack Trainee at QSpiders** (Feb 2025 – Oct 2025):\n" +
+             "  Intensive training in Java 17, Spring Boot, MySQL, and full-stack architecture.\n" +
+             "• **Web Development Intern at TechOctaNet Services** (May 2024, Remote):\n" +
+             "  Developed responsive user interfaces using HTML5, CSS3, and JavaScript.";
     }
 
     // 7. Education / Degree / College / Certifications
     if (q.includes('edu') || q.includes('degree') || q.includes('college') || q.includes('btech') || q.includes('b.tech') || q.includes('siddhartha') || q.includes('cert') || q.includes('study') || q.includes('studied') || q.includes('graduate')) {
       return "🎓 **Education & Certifications:**\n\n" +
-             "• **B.Tech in Computer Science (AI & ML):** Siddhartha Institute of Technology & Science, Hyderabad (Graduated 2025).\n" +
+             "• **B.Tech in Computer Science (AI & ML):** Siddhartha Institute of Engineering & Technology, Hyderabad (2021 – 2025, 8.5 CGPA).\n" +
              "• **Certifications:** AWS Cloud Essentials, IBM SkillsBuild AI, Great Learning Java, ServiceNow Micro-Certification, Oracle SQL Fundamentals.";
     }
 
@@ -634,7 +686,7 @@ export class AiAssistantComponent implements AfterViewChecked {
              "• **Specialization:** Oracle PL/SQL, Zero-Downtime AWS RDS Migrations, and Java Spring Boot Backends.\n" +
              "• **Current Role:** Database Developer at ShipConsole (Feb 2026 – Present).\n" +
              "• **Research:** Published deep learning research at ICMDRI (Food AI Calorie Estimation, 92% Accuracy).\n" +
-             "• **Education:** B.Tech in CSE (AI & ML) from Siddhartha Institute of Technology & Science (2025).";
+             "• **Education:** B.Tech in CSE (AI & ML) from Siddhartha Institute of Engineering & Technology (2025).";
     }
 
     // 9. Fallback

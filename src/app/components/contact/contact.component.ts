@@ -1,109 +1,278 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   template: `
-    <section id="contact" class="py-16 md:py-20 border-t border-neutral-200/80 dark:border-neutral-800/80 relative">
-      <div class="max-w-3xl mx-auto px-4 sm:px-6">
-        
-        <!-- Section Header -->
-        <div class="mb-8 scroll-reveal">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400 mb-1">
+    <section id="contact" class="py-16 md:py-24 border-t border-[#0a0a0a14] dark:border-[#ffffff14] relative">
+      <div class="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
+
+        <!-- Section Eyebrow -->
+        <div class="mb-10 scroll-reveal">
+          <div class="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400 mb-1.5">
             04 // CONNECT
           </div>
-          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100 mb-2">
-            Get In Touch
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.04em] leading-[1.08] text-[#171717] dark:text-[#ededed]">
+            Get In <span class="parth-editorial-italic font-normal text-4xl sm:text-5xl">Touch</span>
           </h2>
-          <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 max-w-lg leading-relaxed">
-            I am always open to discussing enterprise database engineering, cloud migrations, or full-stack software development.
-          </p>
         </div>
 
-        <!-- Contact Links Stack -->
-        <div class="space-y-3 font-mono text-xs">
-          
-          <!-- Email with Copy Button -->
-          <div class="p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900/60 flex items-center justify-between scroll-reveal stagger-1">
-            <div>
-              <div class="text-[10px] text-neutral-400 uppercase tracking-wider">Email</div>
-              <a href="mailto:saitejaa.connect@gmail.com" class="text-sm font-semibold text-neutral-900 dark:text-neutral-100 hover:text-[#b38e2e] dark:hover:text-[#dfc378] transition-colors">
-                saitejaa.connect&#64;gmail.com
-              </a>
+        <!-- 2-Column jooeunlee.com-Inspired Contact Grid (Left Info + Right Terminal Payload) -->
+        <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-10 lg:gap-16 items-start">
+
+          <!-- Left Column: Headline, Copy & Monospace Direct Contact Details -->
+          <div class="space-y-6 scroll-reveal stagger-1">
+            <div class="flex items-center gap-2.5 text-sm font-mono text-[#0284c7] dark:text-[#38bdf8]">
+              <span class="tracking-[-2px] select-none">&mdash;&mdash;</span>
+              <span>Contact</span>
             </div>
-            <button (click)="copyEmail()" 
-                    class="px-2.5 py-1 rounded-md text-[11px] border border-neutral-300 dark:border-neutral-700 hover:border-[#b38e2e] dark:hover:border-[#dfc378] transition-colors flex items-center gap-1.5 text-neutral-700 dark:text-neutral-300">
-              <i class="pi" [ngClass]="copied ? 'pi-check text-emerald-500' : 'pi-copy text-[10px]'"></i>
-              <span>{{ copied ? 'Copied' : 'Copy' }}</span>
-            </button>
+
+            <h3 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#171717] dark:text-[#f8fafc] leading-[1.2]">
+              Let&rsquo;s build something<br class="hidden sm:block" /> amazing together.
+            </h3>
+
+            <p class="text-sm sm:text-[15px] text-zinc-600 dark:text-[#94a3b8] leading-relaxed max-w-lg">
+              I&rsquo;m always open to discussing enterprise database engineering, zero-downtime cloud migrations, full-stack opportunities, or interesting engineering problems. Feel free to drop a message in the terminal &mdash; my inbox is always open.
+            </p>
+
+            <!-- Monospace Contact Spec Block -->
+            <div class="space-y-3 pt-2 font-mono text-xs sm:text-[13px]">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="text-[#0284c7] dark:text-[#38bdf8] font-semibold">EMAIL:</span>
+                <a href="mailto:saitejaa.connect@gmail.com"
+                   class="text-[#171717] dark:text-[#f8fafc] hover:text-[#0284c7] dark:hover:text-[#38bdf8] transition-colors">
+                  saitejaa.connect&#64;gmail.com
+                </a>
+                <button
+                  type="button"
+                  (click)="copyEmail()"
+                  [attr.aria-label]="copied ? 'Email copied' : 'Copy email'"
+                  [title]="copied ? 'Copied!' : 'Copy email'"
+                  class="p-1.5 rounded-md border border-[#0a0a0a1f] dark:border-[#1e293b] hover:border-[#38bdf8] text-zinc-600 dark:text-zinc-300 transition-colors inline-flex items-center justify-center cursor-pointer"
+                >
+                  <i class="pi text-[11px]" [ngClass]="copied ? 'pi-check text-emerald-500' : 'pi-copy'"></i>
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="text-[#0284c7] dark:text-[#38bdf8] font-semibold">RESUME:</span>
+                <a
+                  href="assets/Saiteja_Database_Developer.pdf"
+                  download="Saiteja_Database_Developer.pdf"
+                  aria-label="Download Resume"
+                  title="Download Resume"
+                  class="px-2.5 py-1 rounded-md border border-[#0a0a0a1f] dark:border-[#1e293b] hover:border-[#38bdf8] text-[#171717] dark:text-[#f8fafc] transition-colors inline-flex items-center gap-1.5 text-xs cursor-pointer"
+                >
+                  <i class="pi pi-download text-[10px] text-[#e11d48] dark:text-[#fb7185]"></i>
+                  <span>Download</span>
+                </a>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="text-[#0284c7] dark:text-[#38bdf8] font-semibold">LOCATION:</span>
+                <span class="text-zinc-700 dark:text-[#cbd5e1]">Hyderabad, India &bull; IST</span>
+              </div>
+            </div>
           </div>
 
-          <!-- Phone & Location Row -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 scroll-reveal stagger-2">
-            <a href="tel:+918309229402" class="p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900/60 hover:border-[#b38e2e] dark:hover:border-[#dfc378] transition-colors block group">
-              <div class="text-[10px] text-neutral-400 uppercase tracking-wider flex items-center justify-between">
-                <span>Phone / WhatsApp</span>
-                <i class="pi pi-arrow-up-right text-[10px] text-neutral-400 group-hover:text-[#b38e2e] dark:group-hover:text-[#dfc378]"></i>
-              </div>
-              <div class="text-sm font-semibold text-neutral-900 dark:text-neutral-100 group-hover:text-[#b38e2e] dark:group-hover:text-[#dfc378] transition-colors mt-0.5">
-                +91 8309229402
-              </div>
-            </a>
+          <!-- Right Column: macOS Terminal Contact Form (message_payload.sh) -->
+          <div class="scroll-reveal stagger-2">
+            <div class="rounded-xl overflow-hidden border border-zinc-800 dark:border-[#1e293b] bg-[#000000] shadow-[0_20px_56px_-16px_rgba(15,23,42,0.28),0_2px_6px_rgba(15,23,42,0.08)] dark:shadow-[0_28px_72px_-16px_rgba(0,0,0,0.8)]">
 
-            <div class="p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900/60">
-              <div class="text-[10px] text-neutral-400 uppercase tracking-wider">Location</div>
-              <div class="text-sm font-semibold text-neutral-900 dark:text-neutral-100 mt-0.5">
-                Hyderabad, India &bull; IST
+              <!-- Terminal Titlebar -->
+              <div class="relative flex items-center px-4 py-3 bg-[#0f172a] border-b border-[#1e293b]">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-[#ff5f56]"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#ffbd2e]"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#27c93f]"></span>
+                </div>
+                <span class="absolute left-1/2 -translate-x-1/2 font-mono text-[11px] sm:text-xs text-[#94a3b8] tracking-wide">
+                  message_payload.sh
+                </span>
               </div>
+
+              <!-- Terminal Body -->
+              <form (ngSubmit)="onSubmit()" #contactForm="ngForm" class="p-6 sm:p-8 font-mono text-xs sm:text-[13px] space-y-6">
+
+                <!-- Init Command Prompt -->
+                <div class="flex flex-wrap items-center gap-x-2 text-xs sm:text-[13px]">
+                  <span class="text-[#38bdf8]">guest&#64;saiteja:~$</span>
+                  <span class="text-[#f8fafc]">sudo init contact --form</span>
+                </div>
+
+                <!-- NAME Input (label ABOVE vertical line) -->
+                <div>
+                  <label for="term-name" class="block text-[11px] tracking-[0.12em] text-[#38bdf8] uppercase mb-2">
+                    NAME:
+                  </label>
+                  <div class="border-l-2 border-[#334155] focus-within:border-[#38bdf8] pl-3.5 py-1.5 transition-colors">
+                    <input
+                      id="term-name"
+                      name="name"
+                      type="text"
+                      required
+                      [(ngModel)]="formData.name"
+                      placeholder="Enter your name..."
+                      class="w-full bg-transparent border-none outline-none text-[#f8fafc] placeholder-[#64748b] text-xs sm:text-sm caret-[#38bdf8]"
+                    />
+                  </div>
+                </div>
+
+                <!-- EMAIL Input (label ABOVE vertical line) -->
+                <div>
+                  <label for="term-email" class="block text-[11px] tracking-[0.12em] text-[#38bdf8] uppercase mb-2">
+                    EMAIL:
+                  </label>
+                  <div class="border-l-2 border-[#334155] focus-within:border-[#38bdf8] pl-3.5 py-1.5 transition-colors">
+                    <input
+                      id="term-email"
+                      name="email"
+                      type="email"
+                      required
+                      [(ngModel)]="formData.email"
+                      placeholder="your@email.com"
+                      class="w-full bg-transparent border-none outline-none text-[#f8fafc] placeholder-[#64748b] text-xs sm:text-sm caret-[#38bdf8]"
+                    />
+                  </div>
+                </div>
+
+                <!-- MESSAGE Textarea (label ABOVE vertical line) -->
+                <div>
+                  <label for="term-message" class="block text-[11px] tracking-[0.12em] text-[#38bdf8] uppercase mb-2">
+                    MESSAGE:
+                  </label>
+                  <div class="border-l-2 border-[#334155] focus-within:border-[#38bdf8] pl-3.5 py-1.5 transition-colors">
+                    <textarea
+                      id="term-message"
+                      name="message"
+                      rows="5"
+                      required
+                      [(ngModel)]="formData.message"
+                      placeholder="Type your message here..."
+                      class="w-full bg-transparent border-none outline-none text-[#f8fafc] placeholder-[#64748b] text-xs sm:text-sm caret-[#38bdf8] resize-none leading-relaxed"
+                    ></textarea>
+                  </div>
+                </div>
+
+                <!-- Live Status Comment -->
+                <div class="text-xs pt-1"
+                     [ngClass]="{
+                       'text-[#f8fafc]': status === 'idle',
+                       'text-[#facc15]': status === 'sending',
+                       'text-[#4ade80]': status === 'success',
+                       'text-[#fb7185]': status === 'error'
+                     }">
+                  {{ statusMessage }}
+                </div>
+
+                <!-- Full-Width Submit Button -->
+                <div class="pt-1">
+                  <button
+                    type="submit"
+                    [disabled]="status === 'sending'"
+                    class="w-full px-6 py-3 rounded border border-[#38bdf8] text-[#38bdf8] font-mono text-xs tracking-[0.14em] uppercase bg-transparent hover:bg-[#38bdf8]/10 hover:shadow-[0_0_15px_rgba(56,189,248,0.3)] active:scale-[0.99] disabled:border-[#334155] disabled:text-[#64748b] disabled:bg-[#0f172a] disabled:cursor-not-allowed transition-all duration-150 ease-out cursor-pointer"
+                  >
+                    {{ status === 'sending' ? '[ PUSHING... ]' : '[ COMMIT & PUSH ]' }}
+                  </button>
+                </div>
+
+              </form>
             </div>
-          </div>
-
-          <!-- Social Links Row -->
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 scroll-reveal stagger-3">
-            <a href="https://linkedin.com/in/saitejaathmakuri/" target="_blank" 
-               class="p-3 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900/60 hover:border-[#b38e2e] dark:hover:border-[#dfc378] transition-colors flex items-center justify-between text-neutral-800 dark:text-neutral-200 group">
-              <span class="flex items-center gap-2">
-                <i class="pi pi-linkedin"></i>
-                <span class="text-xs font-medium">LinkedIn</span>
-              </span>
-              <i class="pi pi-arrow-up-right text-[10px] text-neutral-400 group-hover:text-[#b38e2e] dark:group-hover:text-[#dfc378]"></i>
-            </a>
-
-            <a href="https://github.com/SAITEJA-012" target="_blank" 
-               class="p-3 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900/60 hover:border-[#b38e2e] dark:hover:border-[#dfc378] transition-colors flex items-center justify-between text-neutral-800 dark:text-neutral-200 group">
-              <span class="flex items-center gap-2">
-                <i class="pi pi-github"></i>
-                <span class="text-xs font-medium">GitHub</span>
-              </span>
-              <i class="pi pi-arrow-up-right text-[10px] text-neutral-400 group-hover:text-[#b38e2e] dark:group-hover:text-[#dfc378]"></i>
-            </a>
-
-            <a href="assets/Saiteja_Database_Developer.pdf" target="_blank" rel="noopener noreferrer"
-               class="p-3 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900/60 hover:border-[#b38e2e] dark:hover:border-[#dfc378] transition-colors flex items-center justify-between text-neutral-800 dark:text-neutral-200 group col-span-2 sm:col-span-1">
-              <span class="flex items-center gap-2">
-                <i class="pi pi-file-pdf text-[#b38e2e] dark:text-[#dfc378]"></i>
-                <span class="text-xs font-medium">Resume</span>
-              </span>
-              <i class="pi pi-arrow-up-right text-[10px] text-neutral-400 group-hover:text-[#b38e2e] dark:group-hover:text-[#dfc378]"></i>
-            </a>
           </div>
 
         </div>
-
       </div>
     </section>
   `
 })
 export class ContactComponent {
   copied = false;
+  status: 'idle' | 'sending' | 'success' | 'error' = 'idle';
+  statusMessage = '/* Ready to deploy your message. */';
+
+  formData = {
+    name: '',
+    email: '',
+    message: ''
+  };
+
+  constructor(private cdr: ChangeDetectorRef) { }
 
   copyEmail(): void {
-    navigator.clipboard.writeText('saitejaa.connect@gmail.com');
-    this.copied = true;
-    setTimeout(() => {
-      this.copied = false;
-    }, 2000);
+    if (!navigator.clipboard?.writeText) return;
+    navigator.clipboard.writeText('saitejaa.connect@gmail.com').then(() => {
+      this.copied = true;
+      this.cdr.detectChanges();
+      setTimeout(() => {
+        this.copied = false;
+        this.cdr.detectChanges();
+      }, 2000);
+    }).catch(err => console.warn('Copy email failed:', err));
+  }
+
+  async onSubmit(): Promise<void> {
+    const name = this.formData.name.trim();
+    const email = this.formData.email.trim();
+    const message = this.formData.message.trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!name || !email || !message) {
+      this.status = 'error';
+      this.statusMessage = '/* Error: Please fill in NAME, EMAIL, and MESSAGE before pushing. */';
+      this.cdr.detectChanges();
+      return;
+    }
+
+    if (!emailRegex.test(email)) {
+      this.status = 'error';
+      this.statusMessage = '/* Error: Please enter a valid email address. */';
+      this.cdr.detectChanges();
+      return;
+    }
+
+    this.status = 'sending';
+    this.statusMessage = '/* Pushing payload to saitejaa.connect@gmail.com... */';
+    this.cdr.detectChanges();
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          access_key: '6280c4f8-71bc-4310-a217-2ba7732141a4',
+          from_name: 'Saiteja Portfolio Terminal',
+          subject: `New Terminal Message from ${name}`,
+          name,
+          email,
+          replyto: email,
+          message
+        })
+      });
+
+      const data = await res.json().catch(() => ({} as { success?: boolean; message?: string }));
+
+      if (res.ok && data.success) {
+        this.status = 'success';
+        this.statusMessage = '/* 200 OK — Message delivered to saitejaa.connect@gmail.com! */';
+        this.formData = { name: '', email: '', message: '' };
+      } else {
+        this.status = 'error';
+        this.statusMessage = data.message
+          ? `/* Error (${res.status}): ${data.message} */`
+          : `/* Server error (${res.status}) — please email saitejaa.connect@gmail.com directly. */`;
+      }
+    } catch (err) {
+      console.error('Contact form network error:', err);
+      this.status = 'error';
+      this.statusMessage = '/* Network error — please email saitejaa.connect@gmail.com directly. */';
+    } finally {
+      this.cdr.detectChanges();
+    }
   }
 }

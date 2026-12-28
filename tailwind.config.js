@@ -9,12 +9,14 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['"Inter"', 'sans-serif'],
-                heading: ['"Space Grotesk"', 'sans-serif'],
+                sans: ['"Outfit"', '"Inter"', 'sans-serif'],
+                display: ['"Outfit"', 'sans-serif'],
+                editorial: ['"Instrument Serif"', 'Georgia', 'serif'],
+                heading: ['"Outfit"', 'sans-serif'],
                 caveat: ['"Caveat"', 'cursive'],
                 mono: ['"JetBrains Mono"', 'monospace'],
                 cursive: ['"Dancing Script"', 'cursive'],
-                serif: ['"Space Grotesk"', 'sans-serif'],
+                serif: ['"Instrument Serif"', 'Georgia', 'serif'],
             },
             colors: {
                 primary: 'var(--primary-color)',

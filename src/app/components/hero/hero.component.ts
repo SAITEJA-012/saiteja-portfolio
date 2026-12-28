@@ -1,87 +1,263 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ElementRef, ViewChild, AfterViewInit, OnDestroy, NgZone, Inject, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'app-hero',
   standalone: true,
   imports: [CommonModule],
   template: `
-    <section id="home" class="pt-24 pb-16 md:pt-32 md:pb-24 relative">
-      <div class="max-w-3xl mx-auto px-4 sm:px-6">
-        
-        <!-- Top Status Pill -->
-        <div class="flex items-center gap-2 mb-6">
-          <span class="gold-pulse-dot"></span>
-          <span class="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
-            ShipConsole &bull; Database Developer
-          </span>
+    <!-- =====================================================================
+         PAGE 1: NEW FULL-VIEWPORT HERO (60% Content / 40% Sticker Portrait Card)
+         Typography: parthh.in (Outfit + Instrument Serif italic)
+         Motion & Stickers: exact Sakshi Patel pointer-parallax + sheen + float
+         (No dragging, no DSA badge, no JS badge, clickable "Say hi" on portrait)
+         ===================================================================== -->
+    <section #heroSection id="home" class="min-h-[100dvh] flex items-center pt-24 pb-28 lg:pt-28 lg:pb-32 relative overflow-x-clip">
+      <div class="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
+        <div class="grid grid-cols-1 lg:grid-cols-[60fr_40fr] items-center gap-16 lg:gap-10 xl:gap-14">
+
+          <!-- Left Column (60%): Parth Display Typography + Sakshi-Inspired Intro -->
+          <div class="flex flex-col items-start">
+
+            <!-- Subtle Availability Pill -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-[#111113]/90 border border-[#0a0a0a14] dark:border-[#ffffff14] shadow-xs mb-6 sm:mb-8">
+              <span class="gold-pulse-dot"></span>
+              <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-600 dark:text-zinc-300">
+                Open for opportunities &bull; Hyderabad, India
+              </span>
+            </div>
+
+            <!-- Oversized Wordmark (parthh.in style) -->
+            <h1 class="parth-hero-wordmark mb-5 sm:mb-6">
+              SAITEJA
+            </h1>
+
+            <!-- parthh.in Subtitle Treatment -->
+            <p class="text-xs sm:text-sm md:text-[15px] tracking-[0.18em] uppercase text-zinc-600 dark:text-zinc-400 font-medium leading-relaxed max-w-2xl mb-6 sm:mb-7">
+              I CODE AND SCALE DATA SYSTEMS THAT
+              <span class="parth-editorial-italic normal-case tracking-normal text-[1.9rem] sm:text-[2.35rem] md:text-[2.75rem] leading-none inline-block align-baseline ml-1">
+                deliver real impact.
+              </span>
+            </p>
+
+            <!-- Sakshi Patel Inspired Conversational Intro -->
+            <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl mb-8">
+              Hi, I&rsquo;m Saiteja Athmakuri &mdash; a Database Developer &amp; Software Engineer who loves turning complex schemas, slow queries, and cloud migrations into fast, dependable systems people can rely on.
+            </p>
+
+            <!-- Primary Pill CTA (one primary: Say hi) + Secondary View Resume -->
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="#contact"
+                 class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#171717] dark:bg-white text-white dark:text-black text-xs sm:text-sm font-medium hover:bg-[#27272a] dark:hover:bg-zinc-200 active:scale-[0.96] transition-all duration-150 ease-out shadow-[0_12px_28px_-10px_rgba(0,0,0,0.28)]">
+                <span>Say hi</span>
+              </a>
+              <a href="assets/Saiteja_Database_Developer.pdf" target="_blank" rel="noopener noreferrer"
+                 class="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#0a0a0a24] dark:border-[#ffffff20] bg-white/75 dark:bg-[#111113]/80 text-[#171717] dark:text-[#ededed] text-xs sm:text-sm font-medium hover:bg-black/[0.04] dark:hover:bg-white/[0.06] hover:border-[#0a0a0a38] dark:hover:border-[#ffffff38] active:scale-[0.96] transition-all duration-150 ease-out">
+                <i class="pi pi-file-pdf text-[11px] text-[#e11d48] dark:text-[#fb7185]"></i>
+                <span>Resume</span>
+                <i class="pi pi-arrow-up-right text-[10px] text-zinc-400 group-hover:text-[#171717] dark:group-hover:text-white transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+              </a>
+            </div>
+
+            <!-- Horizontal True Hairline Impact Metrics (blur siblings + pop hovered cell) -->
+            <div class="metric-strip w-full mt-10 grid grid-cols-2 sm:grid-cols-4 gap-px bg-[#0a0a0a14] dark:bg-[#ffffff14] border border-[#0a0a0a14] dark:border-[#ffffff14] rounded-2xl">
+              <div class="metric-cell px-4 py-4 sm:px-5 sm:py-5 rounded-tl-2xl sm:rounded-l-2xl bg-white/95 dark:bg-[#111113]/95 cursor-default">
+                <div class="text-xl sm:text-2xl font-mono font-medium tabular-nums text-[#171717] dark:text-[#ededed]">1+ Yrs</div>
+                <div class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1">Enterprise Software</div>
+              </div>
+              <div class="metric-cell px-4 py-4 sm:px-5 sm:py-5 rounded-tr-2xl sm:rounded-none bg-white/95 dark:bg-[#111113]/95 cursor-default">
+                <div class="text-xl sm:text-2xl font-mono font-medium tabular-nums text-[#e11d48] dark:text-[#fb7185]">+35%</div>
+                <div class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1">DB Performance</div>
+              </div>
+              <div class="metric-cell px-4 py-4 sm:px-5 sm:py-5 rounded-bl-2xl sm:rounded-none bg-white/95 dark:bg-[#111113]/95 cursor-default">
+                <div class="text-xl sm:text-2xl font-mono font-medium tabular-nums text-[#171717] dark:text-[#ededed]">92%+</div>
+                <div class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1">AI Precision</div>
+              </div>
+              <div class="metric-cell px-4 py-4 sm:px-5 sm:py-5 rounded-br-2xl sm:rounded-r-2xl bg-white/95 dark:bg-[#111113]/95 cursor-default">
+                <div class="text-xl sm:text-2xl font-mono font-medium tabular-nums text-[#e11d48] dark:text-[#fb7185]">Top 15%</div>
+                <div class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1">ICMDRI Research</div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Column (40%): Exact Sakshi Patel Pointer-Parallax Portrait Card & Floating Stickers -->
+          <div class="relative flex items-center justify-center py-8 sm:py-12">
+            <div class="relative w-[290px] sm:w-[335px] lg:w-[345px] xl:w-[375px] select-none">
+
+              <!-- ===== THE TILTED PORTRAIT CARD (--d: 12, crisp 3D tilt + inner photo parallax, no light overlay) ===== -->
+              <div class="sakshi-px relative z-10" style="--d: 12;">
+                <div class="sakshi-tilt sakshi-card overflow-hidden" style="--r: -3deg;">
+                  <!-- Portrait Area: Clean Natural Photo with Subtle Inner Depth Movement & 1px Inner Edge -->
+                  <div class="relative aspect-[4/4.35] w-full overflow-hidden bg-[#2b211c] outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10">
+                    <img
+                      src="assets/saiteja-profile.jpg"
+                      alt="Saiteja Athmakuri"
+                      draggable="false"
+                      class="sakshi-img-parallax relative z-10 w-full h-full object-cover object-[50%_72%] pointer-events-none select-none"
+                    />
+                  </div>
+
+                  <!-- Bottom Caption Bar (Cream strip + Mint DEVELOPER pill) -->
+                  <div class="bg-[#faf7f0] border-t-[3px] border-[#15121a] px-4 py-3 flex items-center justify-between gap-2">
+                    <span class="font-bold text-[#15121a] text-sm sm:text-[15px] tracking-tight truncate">
+                      Saiteja Athmakuri
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-[#8eebc4] border-2 border-[#15121a] shadow-[2px_2px_0_#15121a] text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider text-[#15121a] shrink-0">
+                      Developer
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ===== LAYERED PARALLAX + FLOATING BADGES (exact Sakshi --d depths & float loops) ===== -->
+
+              <!-- 1. Top-Center Circle: "{ }" (Mint, --d: 36) -->
+              <div class="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 z-20">
+                <div class="sakshi-px" style="--d: 36;">
+                  <div class="sakshi-float sakshi-badge-mint w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center font-mono text-sm sm:text-base font-extrabold" style="--r: 6deg; --t: 6.5s; --dl: -1.2s;">
+                    &#123; &#125;
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. Top-Right Speech Bubble: "Hey, Buddy! 👋" (Pink, --d: 26) -->
+              <div class="sakshi-px pointer-events-none absolute -top-5 -right-5 sm:-right-10 z-20" style="--d: 26;">
+                <div class="sakshi-float sakshi-badge-pink px-3.5 py-1.5 rounded-2xl text-[11px] sm:text-xs font-bold whitespace-nowrap relative" style="--r: 3deg; --t: 7.4s; --dl: -0.5s;">
+                  Hey, Buddy! 👋
+                  <span class="absolute -bottom-1.5 left-4 w-3 h-3 rotate-45 bg-[#ff9ec7] border-r-[2.5px] border-b-[2.5px] border-[#15121a]"></span>
+                </div>
+              </div>
+
+              <!-- 3. Upper-Left Circle: "</>" (Lavender, --d: 42 — swapped with Lets build card) -->
+              <div class="sakshi-px pointer-events-none absolute top-[14%] -left-7 sm:-left-12 z-20" style="--d: 42;">
+                <div class="sakshi-float sakshi-badge-lavender w-12 h-12 sm:w-[54px] sm:h-[54px] rounded-full flex items-center justify-center font-mono text-xs sm:text-sm font-extrabold" style="--r: -6deg; --t: 6.2s; --dl: -3s;">
+                  &lt;/&gt;
+                </div>
+              </div>
+
+              <!-- 4. Mid-Left Card: "✓ Lets build something! Together." (Cream + Mint Check, --d: 22 — swapped with </>) -->
+              <div class="sakshi-px pointer-events-none absolute top-[53%] -left-8 sm:-left-16 z-20" style="--d: 22;">
+                <div class="sakshi-float sakshi-badge-cream flex items-center gap-2 px-2.5 py-2 sm:px-3 sm:py-2.5 rounded-2xl max-w-[162px] sm:max-w-[178px]" style="--r: -2deg; --t: 8s; --dl: -2.1s;">
+                  <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-[#8eebc4] border-2 border-[#15121a] flex items-center justify-center shrink-0 text-[11px] font-black text-[#15121a]">
+                    &#10003;
+                  </span>
+                  <div class="text-[9.5px] sm:text-[10.5px] leading-tight text-[#15121a]">
+                    <div class="font-medium opacity-80">Lets build something!</div>
+                    <div class="font-extrabold text-[10.5px] sm:text-[11.5px]">Together.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 5. Mid-Right Cluster: ";" (Pink Circle, --d: 48) + spaced "Aww! I'm glad to see you here. 🤗" (Cream, --d: 18) -->
+              <div class="sakshi-px pointer-events-none absolute top-[34%] -right-4 sm:-right-7 z-30" style="--d: 48;">
+                <div class="sakshi-float sakshi-badge-pink w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center font-mono text-base sm:text-lg font-extrabold" style="--r: 6deg; --t: 6s; --dl: -1.7s;">
+                  ;
+                </div>
+              </div>
+              <div class="sakshi-px pointer-events-none absolute top-[56%] -right-5 sm:-right-12 z-20" style="--d: 18;">
+                <div class="sakshi-float sakshi-badge-cream px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-[11px] font-bold whitespace-nowrap" style="--r: 2deg; --t: 7.8s; --dl: -0.9s;">
+                  Aww! I&rsquo;m glad to see you here. 🤗
+                </div>
+              </div>
+
+              <!-- 6. Bottom-Right Rotating Circular Stamp (lowered so DEVELOPER pill stays clear, --d: 14) -->
+              <!-- Outer ring & curved text spin; inner smiley face stays upright & stationary -->
+              <div class="sakshi-px pointer-events-none absolute -bottom-[110px] -right-4 sm:-bottom-[128px] sm:-right-10 z-20 w-[104px] h-[104px] sm:w-[126px] sm:h-[126px] flex items-center justify-center drop-shadow-[3px_3px_0px_#15121a]" style="--d: 14;">
+                <!-- Spinning outer ring + curved text -->
+                <svg viewBox="0 0 140 140" class="w-full h-full animate-slow-spin">
+                  <defs>
+                    <path id="sealCirclePath" d="M 70, 70 m -48, 0 a 48,48 0 1,1 96,0 a 48,48 0 1,1 -96,0" />
+                  </defs>
+                  <circle cx="70" cy="70" r="65" fill="#ffd95a" stroke="#15121a" stroke-width="3" />
+                  <text fill="#15121a" font-size="10.5" font-weight="800" font-family="JetBrains Mono, monospace" letter-spacing="2.2">
+                    <textPath href="#sealCirclePath" startOffset="0%">
+                      &#x2726; CODE &#x2726; BUILD &#x2726; LEARN &#x2726; SAITEJA
+                    </textPath>
+                  </text>
+                </svg>
+                <!-- Stationary upright smiley center -->
+                <svg viewBox="0 0 140 140" class="absolute inset-0 w-full h-full pointer-events-none">
+                  <circle cx="70" cy="70" r="24" fill="#faf7f0" stroke="#15121a" stroke-width="2.5" />
+                  <circle cx="62" cy="66" r="2.6" fill="#15121a" />
+                  <circle cx="78" cy="66" r="2.6" fill="#15121a" />
+                  <path d="M 60 75 Q 70 84 80 75" fill="none" stroke="#15121a" stroke-width="2.5" stroke-linecap="round" />
+                  <circle cx="56" cy="73" r="3" fill="#ff9ec7" />
+                  <circle cx="84" cy="73" r="3" fill="#ff9ec7" />
+                </svg>
+              </div>
+
+            </div>
+          </div>
+
         </div>
-
-        <!-- Main Hero Headline -->
-        <h1 class="text-3xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100 leading-tight mb-6">
-          Saiteja Athmakuri
-        </h1>
-
-        <!-- Subtitle & Bio -->
-        <div class="text-lg sm:text-xl text-neutral-800 dark:text-neutral-200 font-medium mb-4">
-          Software &amp; Database Engineer based in Hyderabad, India.
-        </div>
-
-        <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed mb-8 max-w-2xl font-normal">
-          Building and migrating mission-critical data systems. Currently engineering automated 
-          <span class="text-[#b38e2e] dark:text-[#dfc378] font-medium">Oracle PL/SQL</span> pipelines and 
-          <span class="text-[#b38e2e] dark:text-[#dfc378] font-medium">AWS RDS</span> architectures at ShipConsole. 
-          Author of peer-reviewed AI computer vision research (<span class="italic">ICMDRI Published</span>).
-        </p>
-
-        <!-- Minimalist Action Links Row -->
-        <div class="flex flex-wrap items-center gap-4 text-xs">
-          <a href="mailto:saitejaa.connect@gmail.com" 
-             class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 hover:bg-[#b38e2e] dark:hover:bg-[#dfc378] transition-colors font-medium">
-            <i class="pi pi-envelope text-[11px]"></i>
-            <span>saitejaa.connect&#64;gmail.com</span>
-          </a>
-
-          <a href="assets/Saiteja_Database_Developer.pdf" target="_blank" download="Saiteja_Database_Developer.pdf"
-             class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-neutral-300 dark:border-neutral-800 hover:border-[#b38e2e] dark:hover:border-[#dfc378] text-neutral-800 dark:text-neutral-200 transition-colors font-medium">
-            <i class="pi pi-download text-[11px] text-[#b38e2e] dark:text-[#dfc378]"></i>
-            <span>Resume</span>
-          </a>
-
-          <div class="flex items-center gap-1 text-neutral-500">
-            <a href="https://linkedin.com/in/saitejaathmakuri/" target="_blank" title="LinkedIn"
-               class="p-2 rounded-lg hover:text-[#b38e2e] dark:hover:text-[#dfc378] hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors">
-              <i class="pi pi-linkedin text-sm"></i>
-            </a>
-            <a href="https://github.com/SAITEJA-012" target="_blank" title="GitHub"
-               class="p-2 rounded-lg hover:text-[#b38e2e] dark:hover:text-[#dfc378] hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors">
-              <i class="pi pi-github text-sm"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- Minimalist Impact Strip -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-10 mt-10 border-t border-neutral-200/80 dark:border-neutral-800/80 scroll-reveal">
-          <div>
-            <div class="text-xl font-mono font-semibold text-neutral-900 dark:text-neutral-100">1+ Yrs</div>
-            <div class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">Enterprise Software</div>
-          </div>
-          <div>
-            <div class="text-xl font-mono font-semibold text-[#b38e2e] dark:text-[#dfc378]">+35%</div>
-            <div class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">DB Performance</div>
-          </div>
-          <div>
-            <div class="text-xl font-mono font-semibold text-neutral-900 dark:text-neutral-100">92%+</div>
-            <div class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">AI Precision</div>
-          </div>
-          <div>
-            <div class="text-xl font-mono font-semibold text-[#b38e2e] dark:text-[#dfc378]">Top 15%</div>
-            <div class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">ICMDRI Research</div>
-          </div>
-        </div>
-
       </div>
     </section>
   `
 })
-export class HeroComponent {}
+export class HeroComponent implements AfterViewInit, OnDestroy {
+  @ViewChild('heroSection', { static: true }) heroSectionRef!: ElementRef<HTMLElement>;
+
+  private targetX = 0;
+  private targetY = 0;
+  private currentX = 0;
+  private currentY = 0;
+  private rafId: number | null = null;
+
+  private onMouseMoveBound = (e: MouseEvent) => this.handlePointerMove(e);
+  private onMouseLeaveBound = () => this.handlePointerLeave();
+
+  constructor(
+    private ngZone: NgZone,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) { }
+
+  ngAfterViewInit(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+
+    const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const isCoarsePointer = window.matchMedia?.('(hover: none) and (pointer: coarse)').matches;
+    if (prefersReducedMotion || isCoarsePointer) return;
+
+    this.ngZone.runOutsideAngular(() => {
+      window.addEventListener('mousemove', this.onMouseMoveBound, { passive: true });
+      document.addEventListener('mouseleave', this.onMouseLeaveBound, { passive: true });
+      this.startLoop();
+    });
+  }
+
+  ngOnDestroy(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    window.removeEventListener('mousemove', this.onMouseMoveBound);
+    document.removeEventListener('mouseleave', this.onMouseLeaveBound);
+    if (this.rafId !== null) {
+      cancelAnimationFrame(this.rafId);
+    }
+  }
+
+  private handlePointerMove(e: MouseEvent): void {
+    const nx = (e.clientX / window.innerWidth) * 2 - 1;
+    const ny = (e.clientY / window.innerHeight) * 2 - 1;
+    this.targetX = Math.max(-1, Math.min(1, nx));
+    this.targetY = Math.max(-1, Math.min(1, ny));
+  }
+
+  private handlePointerLeave(): void {
+    this.targetX = 0;
+    this.targetY = 0;
+  }
+
+  private startLoop(): void {
+    const el = this.heroSectionRef.nativeElement;
+    const tick = () => {
+      this.currentX += (this.targetX - this.currentX) * 0.12;
+      this.currentY += (this.targetY - this.currentY) * 0.12;
+
+      el.style.setProperty('--mx', this.currentX.toFixed(4));
+      el.style.setProperty('--my', this.currentY.toFixed(4));
+
+      this.rafId = requestAnimationFrame(tick);
+    };
+    this.rafId = requestAnimationFrame(tick);
+  }
+}

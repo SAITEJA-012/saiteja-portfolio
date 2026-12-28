@@ -13,18 +13,18 @@ interface TechItem {
   standalone: true,
   imports: [CommonModule],
   template: `
-    <section id="about" class="py-16 md:py-20 border-t border-neutral-200/80 dark:border-neutral-800/80 relative">
-      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+    <section id="about" class="py-16 md:py-24 border-t border-[#0a0a0a14] dark:border-[#ffffff14] relative">
+      <div class="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
         
         <!-- Section Header -->
         <div class="mb-10 scroll-reveal">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400 mb-1">
+          <div class="text-[11px] font-mono uppercase tracking-[0.2em] text-neutral-500 dark:text-zinc-400 mb-1.5">
             01 // CAPABILITIES
           </div>
-          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
-            Tech Stack &amp; Foundations
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.04em] leading-[1.08] text-[#171717] dark:text-[#ededed]">
+            Tech Stack &amp; <span class="parth-editorial-italic font-normal text-4xl sm:text-5xl">Foundations</span>
           </h2>
-          <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mt-1">
+          <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-2">
             Hover over any logo to reveal its name and proficiency level.
           </p>
         </div>
@@ -33,25 +33,25 @@ interface TechItem {
         <div class="flex flex-wrap gap-2 mb-8 text-xs font-mono scroll-reveal stagger-1">
           <button *ngFor="let cat of categories" 
                   (click)="selectedCategory = cat.id"
-                  [ngClass]="selectedCategory === cat.id ? 'bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 font-semibold shadow-xs' : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white border border-neutral-200 dark:border-neutral-800'"
-                  class="px-3 py-1.5 rounded-md transition-colors">
+                  [ngClass]="selectedCategory === cat.id ? 'bg-[#171717] dark:bg-white text-white dark:text-black font-semibold shadow-sm' : 'text-zinc-600 dark:text-zinc-400 hover:text-[#171717] dark:hover:text-white border border-[#0a0a0a14] dark:border-[#ffffff14] hover:border-[#0a0a0a29] dark:hover:border-[#ffffff24]'"
+                  class="px-3.5 py-1.5 rounded-full transition-colors">
             {{ cat.label }}
           </button>
         </div>
 
-        <!-- Minimalist Logo Grid with Hover Tooltip -->
-        <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-3 sm:gap-4 mb-14 scroll-reveal stagger-2">
+        <!-- Minimalist Compact Logo Grid with Hover Tooltip -->
+        <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2.5 sm:gap-3 mb-12 scroll-reveal stagger-2">
           <div *ngFor="let item of filteredSkills()" 
-               class="relative group aspect-square flex flex-col items-center justify-center p-3 rounded-xl bg-white dark:bg-neutral-900/60 border border-neutral-200/90 dark:border-neutral-800/90 hover:border-[#b38e2e] dark:hover:border-[#dfc378] transition-all duration-200 cursor-pointer shadow-xs">
+               class="relative group h-14 sm:h-16 flex flex-col items-center justify-center p-2.5 rounded-xl bg-white dark:bg-[#111113] border border-[#0a0a0a14] dark:border-[#ffffff14] hover:border-[#f43f5e]/60 dark:hover:border-[#fb7185]/60 transition-all duration-200 cursor-pointer shadow-xs">
             
             <!-- Logo Image -->
             <img [src]="item.logo" [alt]="item.name" 
-                 class="w-7 h-7 sm:w-8 sm:h-8 object-contain transition-transform duration-200 group-hover:scale-110">
+                 class="w-5 h-5 sm:w-6 sm:h-6 object-contain transition-transform duration-200 group-hover:scale-110">
 
             <!-- Hover Tooltip -->
-            <div class="absolute -top-10 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 text-[11px] font-mono whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-30 shadow-lg flex items-center gap-1.5 border border-white/10 dark:border-black/10">
+            <div class="absolute -top-10 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-[#171717] dark:bg-white text-white dark:text-black text-[11px] font-mono whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-30 shadow-lg flex items-center gap-1.5 border border-white/10 dark:border-black/10">
               <span class="font-medium">{{ item.name }}</span>
-              <span class="text-[9px] px-1 py-0.2 rounded bg-[#b38e2e] dark:bg-[#dfc378] text-white dark:text-neutral-900 font-bold">
+              <span class="text-[9px] px-1 py-0.2 rounded bg-[#f43f5e] dark:bg-[#18181b] text-white font-bold">
                 {{ item.level }}
               </span>
             </div>
@@ -59,31 +59,31 @@ interface TechItem {
           </div>
         </div>
 
-        <!-- Academic & Background Minimalist Split -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-8 border-t border-neutral-200/80 dark:border-neutral-800/80 text-xs scroll-reveal stagger-1">
+        <!-- Academic & Background True Hairline Split with Spotlight Hover (blur sibling, lift hovered) -->
+        <div class="metric-strip grid grid-cols-1 md:grid-cols-2 gap-px bg-[#0a0a0a14] dark:bg-[#ffffff14] border border-[#0a0a0a14] dark:border-[#ffffff14] rounded-2xl mt-8 text-xs scroll-reveal stagger-1">
           
           <!-- Education -->
-          <div class="p-4 rounded-xl border border-neutral-200 dark:border-neutral-800/80 bg-white/40 dark:bg-neutral-900/30">
-            <div class="flex items-center justify-between text-neutral-500 font-mono text-[10px] uppercase mb-1">
+          <div class="metric-cell p-5 sm:p-6 rounded-t-2xl md:rounded-l-2xl md:rounded-tr-none bg-white/95 dark:bg-[#111113]/95 cursor-default">
+            <div class="flex items-center justify-between text-zinc-500 font-mono text-[10px] uppercase tracking-wider mb-1.5">
               <span>B.Tech Degree</span>
-              <span class="text-[#b38e2e] dark:text-[#dfc378] font-bold">7.39 CGPA</span>
+              <span class="text-[#e11d48] dark:text-[#fb7185] font-medium tabular-nums">8.5 CGPA</span>
             </div>
-            <div class="font-semibold text-neutral-900 dark:text-neutral-100 text-sm">
+            <div class="font-medium text-[#171717] dark:text-[#ededed] text-sm sm:text-base">
               Siddhartha Institute of Engineering &amp; Technology
             </div>
-            <div class="text-neutral-500 mt-1">Computer Science (AI &amp; ML) &bull; 2021 &ndash; 2025</div>
+            <div class="text-zinc-500 dark:text-zinc-400 mt-1 tabular-nums">Computer Science (AI &amp; ML) &bull; 2021 &ndash; 2025</div>
           </div>
 
           <!-- Research Publication -->
-          <div class="p-4 rounded-xl border border-neutral-200 dark:border-neutral-800/80 bg-white/40 dark:bg-neutral-900/30">
-            <div class="flex items-center justify-between text-neutral-500 font-mono text-[10px] uppercase mb-1">
+          <div class="metric-cell p-5 sm:p-6 rounded-b-2xl md:rounded-r-2xl md:rounded-bl-none bg-white/95 dark:bg-[#111113]/95 cursor-default">
+            <div class="flex items-center justify-between text-zinc-500 font-mono text-[10px] uppercase tracking-wider mb-1.5">
               <span>Research Paper</span>
-              <span class="text-[#b38e2e] dark:text-[#dfc378] font-bold">Top 15%</span>
+              <span class="text-[#e11d48] dark:text-[#fb7185] font-medium tabular-nums">Top 15%</span>
             </div>
-            <div class="font-semibold text-neutral-900 dark:text-neutral-100 text-sm">
+            <div class="font-medium text-[#171717] dark:text-[#ededed] text-sm sm:text-base">
               Food AI &amp; Calorie Estimation (ICMDRI)
             </div>
-            <div class="text-neutral-500 mt-1">Published research using MobileNetV2 CNN (92% Accuracy)</div>
+            <div class="text-zinc-500 dark:text-zinc-400 mt-1">Published research using MobileNetV2 CNN (92% Accuracy)</div>
           </div>
 
         </div>

@@ -76,10 +76,10 @@ export class StarFieldComponent implements AfterViewInit, OnDestroy {
 
   private createStar(width: number, height: number, randomY: boolean = false): Star {
     const isDark = this.isDarkTheme();
-    // In dark theme: crisp white, celestial warm gold, champagne, and starry silver
-    const darkColors = ['255, 255, 255', '223, 195, 120', '245, 224, 160', '200, 200, 200', '180, 150, 80'];
-    // In light theme: warm gold, rich bronze, charcoal slate, and subtle amber
-    const lightColors = ['179, 142, 46', '140, 110, 30', '80, 80, 75', '30, 30, 30'];
+    // In dark theme: crisp white, silver, cool zinc, and subtle parthh.in gradient accents
+    const darkColors = ['255, 255, 255', '228, 228, 231', '161, 161, 170', '251, 113, 133', '129, 140, 248'];
+    // In light theme: subtle charcoal, zinc, slate, and faint rose/neutral dust
+    const lightColors = ['23, 23, 23', '82, 82, 91', '113, 113, 122', '161, 161, 170'];
     const colorPalette = isDark ? darkColors : lightColors;
     const chosenColor = colorPalette[Math.floor(Math.random() * colorPalette.length)];
 
@@ -103,8 +103,8 @@ export class StarFieldComponent implements AfterViewInit, OnDestroy {
 
     this.ctx.clearRect(0, 0, canvas.width, canvas.height);
     const isDark = this.isDarkTheme();
-    const darkColors = ['255, 255, 255', '223, 195, 120', '245, 224, 160', '200, 200, 200', '180, 150, 80'];
-    const lightColors = ['179, 142, 46', '140, 110, 30', '80, 80, 75', '30, 30, 30'];
+    const darkColors = ['255, 255, 255', '228, 228, 231', '161, 161, 170', '251, 113, 133', '129, 140, 248'];
+    const lightColors = ['23, 23, 23', '82, 82, 91', '113, 113, 122', '161, 161, 170'];
     const currentPalette = isDark ? darkColors : lightColors;
 
     // Immediately update star colors if theme switched

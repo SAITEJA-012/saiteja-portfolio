@@ -105,12 +105,12 @@ export class CustomCursorComponent implements AfterViewInit, OnDestroy {
   private applyParticleStyle(el: HTMLElement, index: number, size: number, q: number, isDark: boolean): void {
     if (isDark) {
       el.style.mixBlendMode = 'screen';
-      el.style.background = `radial-gradient(circle at 30% 30%, rgba(255, 235, 170, ${q * 0.85}), rgba(245, 205, 115, ${q * 0.68}), rgba(195, 145, 60, ${q * 0.4}), rgba(145, 95, 30, ${q * 0.18}), transparent)`;
-      el.style.boxShadow = `0 0 ${size * 0.8}px rgba(245, 205, 115, ${q * 0.35}), inset -1px -1px 2px rgba(160, 110, 40, ${q * 0.25}), inset 1px 1px 2px rgba(255, 235, 170, ${q * 0.35})`;
+      el.style.background = `radial-gradient(circle at 30% 30%, rgba(255, 255, 255, ${q * 0.9}), rgba(228, 228, 231, ${q * 0.65}), rgba(251, 113, 133, ${q * 0.35}), rgba(99, 102, 241, ${q * 0.16}), transparent)`;
+      el.style.boxShadow = `0 0 ${size * 0.8}px rgba(255, 255, 255, ${q * 0.3}), inset -1px -1px 2px rgba(244, 63, 94, ${q * 0.2}), inset 1px 1px 2px rgba(255, 255, 255, ${q * 0.35})`;
     } else {
       el.style.mixBlendMode = 'normal';
-      el.style.background = `radial-gradient(circle at 30% 30%, rgba(205, 160, 45, ${q * 0.9}), rgba(175, 130, 30, ${q * 0.7}), rgba(135, 95, 20, ${q * 0.38}), transparent)`;
-      el.style.boxShadow = `0 0 ${size * 0.6}px rgba(180, 135, 30, ${q * 0.3}), inset -1px -1px 2px rgba(130, 90, 18, ${q * 0.2}), inset 1px 1px 2px rgba(240, 205, 110, ${q * 0.3})`;
+      el.style.background = `radial-gradient(circle at 30% 30%, rgba(23, 23, 23, ${q * 0.85}), rgba(82, 82, 91, ${q * 0.62}), rgba(244, 63, 94, ${q * 0.3}), transparent)`;
+      el.style.boxShadow = `0 0 ${size * 0.6}px rgba(23, 23, 23, ${q * 0.2}), inset -1px -1px 2px rgba(23, 23, 23, ${q * 0.18}), inset 1px 1px 2px rgba(255, 255, 255, ${q * 0.28})`;
     }
   }
 

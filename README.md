@@ -1,7 +1,8 @@
-# Saiteja Athmakuri — Developer Portfolio
+# Saiteja Athmakuri — Developer Portfolio (v2.0)
 
 <div align="center">
 
+[![Version](https://img.shields.io/badge/Version-2.0.0-e11d48?style=for-the-badge)](https://github.com/SAITEJA-012/saiteja-portfolio)
 [![Angular](https://img.shields.io/badge/Angular-21-DD0031?style=for-the-badge&logo=angular&logoColor=white)](https://angular.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
@@ -10,7 +11,7 @@
 
 <br/>
 
-**A high-performance, minimalist developer portfolio crafted with Angular 21, Tailwind CSS, Canvas particle animations, and an embedded conversational AI Assistant.**
+**Version 2.0 — A redesigned, high-performance developer portfolio built with Angular 21, Tailwind CSS, interactive pointer-parallax & Canvas effects, a terminal-style Web3Forms contact payload, and an embedded conversational AI Assistant.**
 
 [Explore Live Demo](https://saitejaathmakuri.vercel.app) • [Report Bug](https://github.com/SAITEJA-012/saiteja-portfolio/issues) • [Connect on LinkedIn](https://linkedin.com/in/saitejaathmakuri/)
 
@@ -20,29 +21,41 @@
 
 ## 📌 Overview
 
-This repository houses the personal portfolio of **Saiteja Athmakuri**, an enterprise Database Developer at ShipConsole and Full-Stack Software Engineer based in Hyderabad, India. 
+This repository houses **v2.0** of the personal portfolio of **Saiteja Athmakuri**, a Database Developer at ShipConsole and Full-Stack Software Engineer based in Hyderabad, India.
 
-Designed with an editorial monochrome & warm gold aesthetic inspired by Linear and Vercel craftsmanship, the application highlights enterprise database migrations, peer-reviewed AI research (ICMDRI), backend architectures, and production projects.
+The v2.0 release introduces a complete UI and backend refresh: a guardrail-framed editorial layout with a floating pill navigation bar, a pointer-parallax portrait card with floating badges, a sticky scroll-linked career timeline, a macOS terminal-inspired contact form, and **Web3Forms API** integration for reliable serverless email delivery.
+
+---
+
+## 🆕 What's New in v2.0
+
+- **Redesigned Floating Shell & Navigation:** 3-slot floating glass pill header with a sliding active indicator, scroll-spy sync, diagonal guardrail frame, and circular View Transitions theme toggle.
+- **New Editorial Hero & Parallax Portrait Card:** Pairs `Outfit` and `Instrument Serif` display typography with a tilted, pointer-parallax portrait card, floating sticker badges, rotating stamp, and hairline impact metrics.
+- **Sticky Scroll-Linked Experience Timeline:** Desktop sticky milestone rail synced directly to scroll position, with nested multi-role progression for ShipConsole plus QSpiders and TechOctaNet Services.
+- **Terminal Contact Form (`message_payload.sh`):** Interactive macOS-style terminal form with live status feedback, email validation, copy-to-clipboard, and resume download.
+- **Migrated Email Backend to Web3Forms:** Replaced FormSubmit with the Web3Forms API across both the terminal contact form and the AI assistant.
+- **AI Assistant Hardening & Reliability:** Now verifies email dispatch responses before reporting success (with direct fallback details on failure), escapes HTML / validates link schemes against XSS, and syncs all experience and education details across search and chat.
 
 ---
 
 ## ✨ Key Features
 
-- **⚡ Modern Angular 21 Standalone Architecture**: Built completely without `NgModule` overhead, featuring signal-ready modular components and optimal tree-shaking.
-- **🎨 Editorial Monochrome & Gold Design System**:
-  - Smooth light/dark theme toggle with persistent state.
-  - Tailored typography pairing: **Inter** for clean editorial reading and **JetBrains Mono** for terminal elements, tags, and timestamps.
-- **🤖 Built-in Conversational AI Assistant**:
-  - Direct answers for skills (PL/SQL, Java, AWS, Spring Boot), career timeline, and projects.
-  - **Serverless Email Dispatch**: Visitors can send an email directly to `saitejaa.connect@gmail.com` via FormSubmit API with automated reply-to headers.
-  - Multi-line textarea auto-expansion (`Shift+Enter` for new lines, `Enter` to send).
-  - Single-click chat history clearing (`Clear Chat` trash button & text command).
-- **🌌 Interactive Canvas Visual Effects**:
-  - Real-time twinkling star field background rendered with HTML5 Canvas 2D.
-  - Golden comet dust particle cursor trail with dynamic velocity physics.
-- **🔍 Quick Search & Command Palette**: Instant fuzzy search across projects, technical skills, and career milestones with keyboard navigation (`ESC` to exit).
-- **📜 Staggered Scroll-Reveal Animations**: IntersectionObserver-driven bottom-to-top fluid entrance animations.
-- **📄 Instant Resume Integration**: One-click direct download and viewing for Saiteja's official software engineering CV.
+- **⚡ Modern Angular 21 Standalone Architecture:** Built without `NgModule` overhead for clean modular components and tree-shaking.
+- **🎨 Editorial Light/Dark Design System:**
+  - Persistent light/dark theme toggle with View Transitions circular reveal (respecting `prefers-reduced-motion`).
+  - Typography pairing: **Outfit**, **Instrument Serif** (editorial italic), **Inter**, and **JetBrains Mono**.
+- **🤖 Built-in Conversational AI Assistant:**
+  - Answers questions about skills (PL/SQL, Java, Spring Boot, AWS), career timeline, education, research, and projects.
+  - **Web3Forms Email Dispatch:** Lets visitors send a message directly to `saitejaa.connect@gmail.com` with verified delivery status and error fallback.
+  - **XSS-Safe Formatting:** Escapes HTML before rendering markdown links, bold, and italic text.
+  - Auto-expanding multi-line input (`Shift+Enter` for newline, `Enter` to send) and one-click `Clear Chat`.
+- **💻 Terminal Contact Payload (`message_payload.sh`):** Direct Web3Forms form submission, input validation, copy email button (with clipboard error handling), and resume download.
+- **🌌 Interactive Canvas & Motion Effects:**
+  - Real-time twinkling star field rendered with HTML5 Canvas 2D (theme-aware).
+  - Particle cursor trail that adapts to dark/light mode and automatically disables on touch devices and reduced-motion preferences.
+  - Pointer-parallax portrait card and `IntersectionObserver` scroll-reveal animations.
+- **🔍 Command Menu / Quick Search (`Ctrl+K` / `⌘K`):** Fuzzy token-based search across projects, experience, skills, education, resume, and contact info (`ESC` to close).
+- **📄 Resume Integration:** Direct view and download links for `Saiteja_Database_Developer.pdf`.
 
 ---
 
@@ -50,13 +63,13 @@ Designed with an editorial monochrome & warm gold aesthetic inspired by Linear a
 
 | Layer | Technology | Purpose |
 | :--- | :--- | :--- |
-| **Framework** | [Angular 21](https://angular.dev/) | Standalone components, routing, reactive forms, DOM manipulation |
-| **Language** | [TypeScript 5.9](https://www.typescriptlang.org/) | Strict typing, robust interfaces, and modern ES features |
-| **Styling** | [Tailwind CSS 3.4](https://tailwindcss.com/) | Utility-first responsive design, custom palettes, dark mode |
-| **Icons** | [PrimeIcons 7](https://primeng.org/) | Vector icons for UI actions, theme toggles, and socials |
-| **Graphics** | HTML5 Canvas 2D API | High-performance particle physics & star background |
-| **Backend/Email** | [FormSubmit AJAX API](https://formsubmit.co/) | Serverless form handling directly from the AI chat popover |
-| **Deployment** | [Vercel](https://vercel.com/) | Edge network hosting with SPA route rewrites (`vercel.json`) |
+| **Framework** | [Angular 21](https://angular.dev/) | Standalone components, forms, DOM & scroll orchestration |
+| **Language** | [TypeScript 5.9](https://www.typescriptlang.org/) | Strict typing and modern ES features |
+| **Styling** | [Tailwind CSS 3.4](https://tailwindcss.com/) | Utility-first responsive layout, custom palettes & dark mode |
+| **Icons** | [PrimeIcons 7](https://primeng.org/) | Vector icons for UI controls and actions |
+| **Graphics** | HTML5 Canvas 2D API | Theme-aware twinkling star field background |
+| **Backend / Email** | [Web3Forms API](https://web3forms.com/) | Serverless contact terminal & AI assistant email dispatch |
+| **Deployment** | [Vercel](https://vercel.com/) | Hosting with SPA route rewrites (`vercel.json`) |
 
 ---
 
@@ -67,23 +80,23 @@ saiteja-portfolio/
 ├── src/
 │   ├── app/
 │   │   ├── components/
-│   │   │   ├── about/            # Tech stack, foundation skills, academic & research
-│   │   │   ├── ai-assistant/     # Interactive AI knowledge engine & email dispatch
-│   │   │   ├── contact/          # Contact info, copy-to-clipboard, socials & resume
-│   │   │   ├── custom-cursor/    # Canvas golden comet cursor trail effect
-│   │   │   ├── experience/       # Career timeline (ShipConsole, QSpiders)
-│   │   │   ├── hero/             # Headline, bio, quick CTAs, and impact stats
-│   │   │   ├── projects/         # Featured production projects & metric tags
-│   │   │   └── star-field/       # Interactive background star canvas animation
-│   │   └── app.component.ts      # Shell navigation, search modal, and theme provider
-│   ├── assets/                   # Icons, logos, and Saiteja_Database_Developer.pdf
-│   ├── index.html                # HTML5 entry with Google Fonts preconnections
+│   │   │   ├── about/            # Filterable tech stack logos, education & research
+│   │   │   ├── ai-assistant/     # Conversational assistant & Web3Forms email flow
+│   │   │   ├── contact/          # Terminal contact form (message_payload.sh)
+│   │   │   ├── custom-cursor/    # Theme-aware particle cursor trail
+│   │   │   ├── experience/       # Sticky scroll-linked career timeline
+│   │   │   ├── hero/             # Editorial hero & pointer-parallax portrait card
+│   │   │   ├── projects/         # 2-column featured projects grid
+│   │   │   └── star-field/       # Interactive background star canvas
+│   │   └── app.component.ts      # Floating pill nav, command palette & theme toggle
+│   ├── assets/                   # Logo, favicon, icons, portrait & resume PDF
+│   ├── index.html                # HTML5 entry with Google Fonts & PrimeIcons
 │   ├── main.ts                   # Angular application bootstrapper
-│   └── styles.scss               # Global design tokens, scrollbars, and keyframes
-├── angular.json                  # Angular CLI workspace build configurations
-├── tailwind.config.js            # Custom color palettes, font families & theme config
-├── vercel.json                   # Vercel deployment & SPA routing rewrite rules
-└── package.json                  # Dependencies, scripts, and package metadata
+│   └── styles.scss               # Global design tokens, rail frame & keyframes
+├── angular.json                  # Angular CLI build configurations
+├── tailwind.config.js            # Tailwind theme & font family config
+├── vercel.json                   # Vercel output directory & SPA rewrites
+└── package.json                  # v2.0.0 metadata, dependencies & scripts
 ```
 
 ---
@@ -92,7 +105,6 @@ saiteja-portfolio/
 
 ### Prerequisites
 
-Ensure you have the following installed:
 - [Node.js](https://nodejs.org/) (`v18.19.0` or higher recommended)
 - [npm](https://www.npmjs.com/) (`v9.0.0` or higher)
 
@@ -113,19 +125,19 @@ Ensure you have the following installed:
    ```bash
    npm start
    ```
-   Navigate to `http://localhost:4200/` in your browser. The application will automatically reload if you change any source files.
+   Open `http://localhost:4200/` in your browser.
 
 4. **Build for production:**
    ```bash
    npm run build
    ```
-   The production-ready artifacts will be stored in `dist/example-app/browser/`.
+   Production output is generated in `dist/example-app/browser/`.
 
 ---
 
 ## ☁️ Deployment
 
-The project is pre-configured for automated continuous deployment on **Vercel** via [`vercel.json`](./vercel.json):
+Configured for automatic deployment on **Vercel** via [`vercel.json`](./vercel.json):
 
 ```json
 {
@@ -139,7 +151,7 @@ The project is pre-configured for automated continuous deployment on **Vercel** 
 }
 ```
 
-Every push to the `main` branch automatically triggers an optimized production build on Vercel.
+Every push to `main` triggers a production build and deployment on Vercel.
 
 ---
 

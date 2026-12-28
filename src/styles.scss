@@ -4,51 +4,96 @@
 @import "primeicons/primeicons.css";
 
 /* ==========================================================================
-   MINIMALIST MONOCHROME & GOLD DESIGN SYSTEM
-   Inspired by Ashish Gogula, Linear, & Vercel editorial craft.
-   Palette: Pitch Black, Soft Off-White/Charcoal, and Warm Muted Gold (#c8a951 / #dfc378)
+   PARTHH.IN-INSPIRED OBSIDIAN & EDITORIAL DESIGN SYSTEM
+   (Previous gold palette kept commented below for quick revert if needed)
+   Light: #fafafa / #ffffff / #171717  |  Dark: #000000 / #111113 / #ededed
    ========================================================================== */
 
 :root {
-    --gold: #b38e2e;
-    --gold-light: #d4af37;
-    --gold-bright: #dfc378;
-    --gold-rgb: 179, 142, 46;
+    /* Accent tokens (Parth palette — chili coral + multi-stop gradient) */
+    --accent: #e11d48;
+    --accent-light: #ef4444;
+    --accent-bright: #f43f5e;
+    --chili-400: #ef4444;
+    --chili-500: #cd1c18;
+    --editorial-gradient: linear-gradient(288deg, #ff8000, #ff00cc 53.24%, #0044ff);
 
-    --bg-page: #faf9f6;
+    /* Legacy variable aliases mapped to Parth palette (easy revert to gold) */
+    --gold: #171717;        /* prev gold: #b38e2e */
+    --gold-light: #ef4444;  /* prev gold: #d4af37 */
+    --gold-bright: #f43f5e; /* prev gold: #dfc378 */
+    --gold-rgb: 23, 23, 23; /* prev gold: 179, 142, 46 */
+
+    --bg-page: #fafafa;          /* prev: #faf9f6 */
     --bg-surface: #ffffff;
-    --bg-surface-subtle: #f4f3ef;
-    --border-color: rgba(0, 0, 0, 0.08);
-    --border-hover: rgba(179, 142, 46, 0.4);
+    --bg-surface-subtle: #f4f4f5;/* prev: #f4f3ef */
+    --border-color: #0a0a0a14;
+    --border-hover: #0a0a0a29;
 
-    --text-primary: #121212;
-    --text-secondary: #5a5a58;
-    --text-muted: #8c8c88;
+    --text-primary: #171717;     /* prev: #121212 */
+    --text-secondary: #52525b;   /* prev: #5a5a58 */
+    --text-muted: #71717a;       /* prev: #8c8c88 */
 
     --color-bg: var(--bg-page);
     --color-text: var(--text-primary);
-    --primary-color: var(--gold);
+    --primary-color: var(--accent);
+
+    /* Side Guardrails (exact parthh.in tokens) */
+    --guardrail-page-max: 1780px;
+    --guardrail-offset: max(0px, calc((100vw - var(--guardrail-page-max)) / 2));
+    --guardrail-width: clamp(40px, 5.0vw, 82px);
+    --guardrail-pattern: #d4d4d8;
+    --guardrail-border: #0a0a0a1f;
+
+    /* Floating Navbar Tokens */
+    --nav-glass-bg: rgba(250, 250, 250, 0.72);
+    --nav-glass-border: rgba(10, 10, 10, 0.10);
+    --nav-glass-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    --nav-active-bg: #171717;
+    --nav-active-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    --nav-hover-bg: rgba(0, 0, 0, 0.05);
 }
 
 .p-dark {
-    --gold: #dfc378;
-    --gold-light: #f3df9b;
-    --gold-bright: #f9ecc2;
-    --gold-rgb: 223, 195, 120;
+    /* Accent tokens (Parth dark palette) */
+    --accent: #fb7185;
+    --accent-light: #f43f5e;
+    --accent-bright: #fda4af;
+    --chili-400: #fb7185;
+    --chili-500: #f43f5e;
+    --editorial-gradient: linear-gradient(288deg, #ff8000, #ff00cc 53.24%, #0044ff);
 
-    --bg-page: #0a0a0a;
-    --bg-surface: #121212;
-    --bg-surface-subtle: #181818;
-    --border-color: rgba(255, 255, 255, 0.09);
-    --border-hover: rgba(223, 195, 120, 0.45);
+    /* Legacy variable aliases mapped to Parth dark palette */
+    --gold: #fb7185;        /* prev gold: #dfc378 */
+    --gold-light: #f43f5e;  /* prev gold: #f3df9b */
+    --gold-bright: #fda4af; /* prev gold: #f9ecc2 */
+    --gold-rgb: 251, 113, 133;
+
+    --bg-page: #000000;          /* prev: #0a0a0a */
+    --bg-surface: #111113;       /* prev: #121212 */
+    --bg-surface-subtle: #18181b;/* prev: #181818 */
+    --border-color: #ffffff14;
+    --border-hover: #ffffff24;
 
     --text-primary: #ededed;
-    --text-secondary: #a1a1a0;
-    --text-muted: #6e6e6c;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
 
     --color-bg: var(--bg-page);
     --color-text: var(--text-primary);
-    --primary-color: var(--gold);
+    --primary-color: var(--accent);
+
+    /* Side Guardrails (exact parthh.in dark tokens) */
+    --guardrail-pattern: #27272a;
+    --guardrail-border: #ffffff1f;
+
+    /* Floating Navbar Tokens (parthh.in dark glass) */
+    --nav-glass-bg: rgba(17, 17, 19, 0.72);
+    --nav-glass-border: rgba(255, 255, 255, 0.12);
+    --nav-glass-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --nav-active-bg: #ffffff;
+    --nav-active-shadow: 0 2px 12px rgba(255, 255, 255, 0.22);
+    --nav-hover-bg: rgba(255, 255, 255, 0.07);
 }
 
 *, :after, :before {
@@ -68,29 +113,49 @@ body {
     background-color: var(--color-bg) !important;
     color: var(--color-text);
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow-x: clip;
     line-height: 1.65;
     transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .p-dark body {
-    background-color: #0a0a0a !important;
+    background-color: #000000 !important;
     color: #ededed;
 }
 
-/* Minimalist Scrollbar */
+/* Scrollbar (exact parthh.in styling) */
 ::-webkit-scrollbar {
-    width: 4px;
-}
-::-webkit-scrollbar-thumb {
-    background: rgba(179, 142, 46, 0.25);
-    border-radius: 9999px;
-}
-.p-dark ::-webkit-scrollbar-thumb {
-    background: rgba(223, 195, 120, 0.25);
+    width: 6px;
 }
 ::-webkit-scrollbar-track {
     background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #5a5a5a73;
+    border-radius: 3px;
+    transition: background 0.3s;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #464646a6;
+}
+html.dark ::-webkit-scrollbar-thumb,
+.dark ::-webkit-scrollbar-thumb,
+.p-dark ::-webkit-scrollbar-thumb {
+    background: #ffffff40;
+}
+html.dark ::-webkit-scrollbar-thumb:hover,
+.dark ::-webkit-scrollbar-thumb:hover,
+.p-dark ::-webkit-scrollbar-thumb:hover {
+    background: #ffffff66;
+}
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #5a5a5a73 transparent;
+}
+html.dark,
+.dark *,
+.p-dark * {
+    scrollbar-color: #ffffff40 transparent;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -112,13 +177,13 @@ body {
     background-size: 24px 24px;
 }
 
-/* Subtle gold pulse dot */
+/* Subtle emerald availability pulse dot (parthh.in status dot) */
 .gold-pulse-dot {
     position: relative;
     display: inline-block;
     width: 6px;
     height: 6px;
-    background-color: #dfc378;
+    background-color: #10b981;
     border-radius: 50%;
 }
 .gold-pulse-dot::after {
@@ -129,7 +194,7 @@ body {
     width: 100%;
     height: 100%;
     border-radius: 50%;
-    background-color: #dfc378;
+    background-color: #10b981;
     animation: gold-pulse 2s infinite ease-in-out;
 }
 @keyframes gold-pulse {
@@ -138,7 +203,96 @@ body {
 }
 
 body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ==========================================================================
+   CRAFT & TASTE POLISH (ashishgogula.in/taste principles)
+   - Balanced title wraps (paragraphs stay natural)
+   - Clear descender-safe underlines (0.25em offset)
+   - Crisp focus ring with 2px of air around interactive controls
+   - Tabular numerals for aligned counters/dates/metrics
+   ========================================================================== */
+h1, h2, h3 {
+    text-wrap: balance;
+}
+
+a {
+    text-underline-offset: 0.25em;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid rgba(23, 23, 23, 0.45);
+    outline-offset: 2px;
+}
+
+.p-dark a:focus-visible,
+.p-dark button:focus-visible {
+    outline-color: rgba(255, 255, 255, 0.45);
+}
+
+input:focus-visible,
+textarea:focus-visible {
+    outline: none;
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   METRIC STRIP SPOTLIGHT HOVER (blur siblings, pop & highlight hovered cell)
+   ========================================================================== */
+.metric-strip {
+    position: relative;
+}
+
+.metric-cell {
+    position: relative;
+    z-index: 1;
+    transition:
+        transform 0.24s cubic-bezier(0.33, 1, 0.68, 1),
+        filter 0.22s ease,
+        opacity 0.22s ease,
+        box-shadow 0.24s cubic-bezier(0.33, 1, 0.68, 1),
+        border-radius 0.22s ease,
+        background-color 0.2s ease;
+    -webkit-font-smoothing: antialiased;
+}
+
+.metric-strip:has(.metric-cell:hover) .metric-cell:not(:hover) {
+    filter: blur(1px);
+    opacity: 0.65;
+}
+
+.metric-strip .metric-cell:hover {
+    z-index: 20;
+    filter: none;
+    opacity: 1;
+    transform: translateY(-5px);
+    border-radius: 0.9rem;
+    background-color: #ffffff;
+    box-shadow:
+        0 18px 40px -12px rgba(15, 23, 42, 0.22),
+        0 0 0 1px rgba(23, 23, 23, 0.14);
+}
+
+.p-dark .metric-strip .metric-cell:hover {
+    background-color: #18181b;
+    box-shadow:
+        0 20px 44px -12px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .metric-cell,
+    .metric-strip:hover .metric-cell:not(:hover),
+    .metric-strip .metric-cell:hover {
+        transition: none !important;
+        transform: none !important;
+        filter: none !important;
+    }
 }
 
 code, kbd, pre, .font-mono {
@@ -173,5 +327,486 @@ code, kbd, pre, .font-mono {
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;
+    }
+    .parth-nav-indicator,
+    .parth-nav-link,
+    .parth-icon-btn,
+    .parth-cmd-btn,
+    .parth-social-icon {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* ==========================================================================
+   SIDE GUARDRAILS (exact parthh.in diagonal strips, opaque against star field)
+   ========================================================================== */
+.guardrail-frame {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 35;
+    contain: strict;
+    display: none;
+}
+
+.guardrail-rail {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: var(--guardrail-width);
+    background-color: var(--bg-page);
+    transition: background-color 0.25s ease;
+    overflow: hidden;
+}
+
+.guardrail-rail::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-inline: 1px solid var(--guardrail-border);
+    background-image: linear-gradient(
+        45deg,
+        var(--guardrail-pattern) 12.5%,
+        transparent 12.5%,
+        transparent 50%,
+        var(--guardrail-pattern) 50%,
+        var(--guardrail-pattern) 62.5%,
+        transparent 62.5%,
+        transparent 100%
+    );
+    background-size: 5px 5px;
+    opacity: 0.58;
+    -webkit-mask-image: linear-gradient(#0000, #000 10rem);
+    mask-image: linear-gradient(#0000, #000 10rem);
+}
+
+.guardrail-rail-left {
+    left: var(--guardrail-offset);
+}
+
+.guardrail-rail-right {
+    right: var(--guardrail-offset);
+}
+
+.guardrail-header-inner {
+    max-width: var(--guardrail-page-max);
+    margin: 0 auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.guardrail-content {
+    position: relative;
+    width: 100%;
+    max-width: var(--guardrail-page-max);
+    margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    .guardrail-frame {
+        display: block;
+    }
+    .guardrail-header-inner {
+        padding-left: calc(var(--guardrail-width) + 1.25rem);
+        padding-right: calc(var(--guardrail-width) + 1.25rem);
+    }
+    .guardrail-content {
+        padding-left: var(--guardrail-width);
+        padding-right: var(--guardrail-width);
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+    .guardrail-rail {
+        width: 28px;
+    }
+    .guardrail-rail::before {
+        opacity: 0.5;
+    }
+    .guardrail-header-inner {
+        padding-left: calc(28px + 1.25rem);
+        padding-right: calc(28px + 1.25rem);
+    }
+    .guardrail-content {
+        padding-left: 28px;
+        padding-right: 28px;
+    }
+}
+
+/* Ensure custom element section hosts behave as blocks for scroll-spy & anchor offsets */
+main > *[id],
+section[id] {
+    display: block;
+    scroll-margin-top: 84px;
+}
+
+/* ==========================================================================
+   FLOATING PILL NAVBAR (parthh.in style + overshoot spring indicator)
+   ========================================================================== */
+.parth-header-scrim {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 84px;
+    pointer-events: none;
+    z-index: 90;
+    background: linear-gradient(
+        to bottom,
+        rgba(250, 250, 250, 0.72) 0%,
+        rgba(250, 250, 250, 0.32) 55%,
+        transparent 100%
+    );
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+}
+
+.p-dark .parth-header-scrim {
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.78) 0%,
+        rgba(0, 0, 0, 0.35) 55%,
+        transparent 100%
+    );
+}
+
+.parth-nav-glass {
+    background: var(--nav-glass-bg);
+    border: 1px solid var(--nav-glass-border);
+    box-shadow: var(--nav-glass-shadow);
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.parth-nav-indicator {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 0;
+    border-radius: 9999px;
+    background: var(--nav-active-bg);
+    box-shadow: var(--nav-active-shadow);
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, width;
+    z-index: 0;
+}
+
+.parth-nav-indicator.is-ready {
+    opacity: 1;
+    transition:
+        transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+        width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.25s ease,
+        box-shadow 0.25s ease,
+        opacity 0.2s ease;
+}
+
+.parth-nav-link {
+    color: var(--text-secondary);
+    transition: color 0.25s ease, background-color 0.2s ease;
+}
+
+.parth-nav-link:not(.is-active):hover {
+    color: var(--text-primary);
+    background-color: var(--nav-hover-bg);
+}
+
+.parth-nav-link.is-active {
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.p-dark .parth-nav-link.is-active {
+    color: #0a0a0a;
+}
+
+.parth-icon-btn {
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.parth-icon-btn:hover {
+    background-color: var(--nav-hover-bg);
+}
+
+.parth-icon-btn:active {
+    transform: scale(0.92);
+}
+
+.parth-cmd-btn {
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.parth-cmd-btn:hover {
+    border-color: var(--border-hover);
+    transform: scale(1.05);
+}
+
+.parth-cmd-btn:active {
+    transform: scale(0.94);
+}
+
+/* Footer social icons (exact parthh.in whileHover y:-3 scale:1.1 / whileTap scale:0.9) */
+.parth-social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+        color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    will-change: transform, color;
+}
+
+.parth-social-icon:hover {
+    transform: translateY(-3px) scale(1.1);
+}
+
+.parth-social-icon:active {
+    transform: scale(0.9);
+}
+
+/* ==========================================================================
+   CIRCULAR CLIP-PATH THEME TRANSITION (parthh.in reveal effect)
+   ========================================================================== */
+html.theme-transitioning,
+html.theme-transitioning body,
+html.theme-transitioning * {
+    transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+    z-index: 1;
+}
+
+::view-transition-new(root) {
+    z-index: 9999;
+    animation: theme-circle-expand 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes theme-circle-expand {
+    from {
+        clip-path: circle(0px at var(--theme-transition-x, 50%) var(--theme-transition-y, 0%));
+    }
+    to {
+        clip-path: circle(var(--theme-transition-radius, 150vmax) at var(--theme-transition-x, 50%) var(--theme-transition-y, 0%));
+    }
+}
+
+/* ==========================================================================
+   HERO TYPOGRAPHY, EDITORIAL GRADIENT & STICKER PORTRAIT ANIMATIONS
+   ========================================================================== */
+.parth-hero-wordmark {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.9;
+    text-transform: uppercase;
+    font-size: clamp(4.2rem, 11.2vw, 9.6rem);
+    color: #171717;
+}
+
+.p-dark .parth-hero-wordmark {
+    color: #ffffff;
+    text-shadow: 0 0 64px rgba(255, 255, 255, 0.16);
+}
+
+.parth-editorial-italic {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    background-image: var(--editorial-gradient);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradient-x 6s ease infinite;
+}
+
+@keyframes gradient-x {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Die-cut sticker cutout shadow hugging the transparent portrait silhouette */
+.sticker-portrait-img {
+    filter:
+        drop-shadow(0 0 3px #ffffff)
+        drop-shadow(0 0 2px #ffffff)
+        drop-shadow(0 16px 28px rgba(0, 0, 0, 0.22));
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+}
+
+.p-dark .sticker-portrait-img {
+    filter:
+        drop-shadow(0 0 3px rgba(255, 255, 255, 0.95))
+        drop-shadow(0 0 2px rgba(255, 255, 255, 0.9))
+        drop-shadow(0 22px 42px rgba(0, 0, 0, 0.72));
+}
+
+.sticker-badge {
+    background: #faf7f0;
+    border: 2.5px solid #15121a;
+    color: #15121a;
+    box-shadow: 3px 3px 0px #15121a;
+}
+
+.p-dark .sticker-badge {
+    background: #faf7f0;
+    border: 2.5px solid #15121a;
+    color: #15121a;
+    box-shadow: 4px 4px 0px #000000, 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.sakshi-card {
+    border: 3px solid #15121a;
+    box-shadow: 7px 7px 0px #15121a;
+    border-radius: 2rem;
+    background: #faf7f0;
+}
+
+.p-dark .sakshi-card {
+    border: 3px solid #15121a;
+    box-shadow: 8px 8px 0px rgba(255, 255, 255, 0.14), 0 24px 60px rgba(0, 0, 0, 0.65);
+    border-radius: 2rem;
+    background: #faf7f0;
+}
+
+.sakshi-badge-cream {
+    background: #faf7f0;
+    border: 2.5px solid #15121a;
+    color: #15121a;
+    box-shadow: 3px 3px 0px #15121a;
+}
+
+.sakshi-badge-mint {
+    background: #8eebc4;
+    border: 2.5px solid #15121a;
+    color: #15121a;
+    box-shadow: 3px 3px 0px #15121a;
+}
+
+.sakshi-badge-pink {
+    background: #ff9ec7;
+    border: 2.5px solid #15121a;
+    color: #15121a;
+    box-shadow: 3px 3px 0px #15121a;
+}
+
+.sakshi-badge-lavender {
+    background: #c4b1fb;
+    border: 2.5px solid #15121a;
+    color: #15121a;
+    box-shadow: 3px 3px 0px #15121a;
+}
+
+.sakshi-badge-yellow {
+    background: #ffd95a;
+    border: 2.5px solid #15121a;
+    color: #15121a;
+    box-shadow: 3px 3px 0px #15121a;
+}
+
+.p-dark .sakshi-badge-cream,
+.p-dark .sakshi-badge-mint,
+.p-dark .sakshi-badge-pink,
+.p-dark .sakshi-badge-lavender,
+.p-dark .sakshi-badge-yellow {
+    box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+/* Sakshi Patel mouse-driven 3D parallax & layered floating stickers (no light sheen) */
+.sakshi-px {
+    transform: translate3d(
+        calc(var(--mx, 0) * var(--d, 0) * 1px),
+        calc(var(--my, 0) * var(--d, 0) * 1px),
+        0
+    );
+    will-change: transform;
+}
+
+.sakshi-tilt {
+    transform: perspective(900px)
+        rotateX(calc(var(--my, 0) * -8deg))
+        rotateY(calc(var(--mx, 0) * 10deg))
+        rotate(var(--r, 0deg));
+    will-change: transform;
+}
+
+.sakshi-img-parallax {
+    transform: scale(1.07) translate3d(
+        calc(var(--mx, 0) * -8px),
+        calc(var(--my, 0) * -8px),
+        0
+    );
+    will-change: transform;
+}
+
+.sakshi-float {
+    animation: sakshi-float var(--t, 7s) ease-in-out infinite;
+    animation-delay: var(--dl, 0s);
+}
+
+@keyframes sakshi-float {
+    0%, 100% {
+        transform: translateY(0) rotate(var(--r, 0deg));
+    }
+    50% {
+        transform: translateY(-12px) rotate(calc(var(--r, 0deg) + 2.5deg));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sakshi-float {
+        animation: none !important;
+    }
+    .sakshi-px,
+    .sakshi-tilt {
+        transform: rotate(var(--r, 0deg)) !important;
+    }
+}
+
+@keyframes slow-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.animate-slow-spin {
+    animation: slow-spin 16s linear infinite;
+}
+
+@keyframes sticker-float {
+    0%, 100% { transform: translateY(0px) rotate(var(--badge-rot, 0deg)); }
+    50% { transform: translateY(-7px) rotate(var(--badge-rot, 0deg)); }
+}
+
+.animate-sticker-float {
+    animation: sticker-float 5s ease-in-out infinite;
+}
+
+.animate-sticker-float-delayed {
+    animation: sticker-float 6s ease-in-out 1.2s infinite;
+}
+
+.animate-sticker-float-slow {
+    animation: sticker-float 7s ease-in-out 0.6s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-slow-spin,
+    .animate-sticker-float,
+    .animate-sticker-float-delayed,
+    .animate-sticker-float-slow,
+    .parth-editorial-italic {
+        animation: none !important;
     }
 }

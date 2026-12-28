@@ -472,7 +472,7 @@ export class ProjectsComponent {
       }
       try {
         sessionStorage.setItem('scrollToTopOnRefresh', 'true');
-        history.replaceState(null, '', window.location.pathname);
+        history.replaceState(null, '', '/');
       } catch (e) { }
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       window.location.reload();

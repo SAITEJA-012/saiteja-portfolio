@@ -267,11 +267,11 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   filteredResults: SearchItem[] = [];
 
   navItems: NavItem[] = [
-    { id: 'home', label: 'Home', href: '#home' },
-    { id: 'about', label: 'Stack', href: '#about' },
-    { id: 'experience', label: 'Experience', href: '#experience' },
-    { id: 'projects', label: 'Projects', href: '#projects' },
-    { id: 'contact', label: 'Contact', href: '#contact' }
+    { id: 'home', label: 'Home', href: '/' },
+    { id: 'about', label: 'Stack', href: '/stack' },
+    { id: 'experience', label: 'Experience', href: '/experience' },
+    { id: 'projects', label: 'Projects', href: '/projects' },
+    { id: 'contact', label: 'Contact', href: '/contact' }
   ];
 
   // Sliding active pill coordinates inside floating nav bar
@@ -449,11 +449,62 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     }
   }
 
+  private readonly sectionToPath: Record<string, string> = {
+    home: '/',
+    about: '/stack',
+    experience: '/experience',
+    projects: '/projects',
+    contact: '/contact'
+  };
+
+  private resolveSectionFromUrl(): string | null {
+    const cleanPath = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+    if (cleanPath === 'stack' || cleanPath === 'about') return 'about';
+    if (cleanPath === 'experience') return 'experience';
+    if (cleanPath === 'projects') return 'projects';
+    if (cleanPath === 'contact') return 'contact';
+    if (cleanPath === 'home') return 'home';
+
+    const cleanHash = window.location.hash.replace(/^#/, '').toLowerCase();
+    if (cleanHash === 'stack' || cleanHash === 'about') return 'about';
+    if (cleanHash === 'experience' || cleanHash === 'projects' || cleanHash === 'contact' || cleanHash === 'home') {
+      return cleanHash;
+    }
+    return null;
+  }
+
+  private setCleanUrl(section: string): void {
+    const targetPath = this.sectionToPath[section] || '/';
+    if (window.location.pathname !== targetPath || window.location.hash) {
+      try {
+        history.replaceState(null, '', targetPath);
+      } catch (e) { }
+    }
+  }
+
   ngAfterViewInit(): void {
     if (isPlatformBrowser(this.platformId)) {
       this.initScrollReveal();
 
-      // Sync active section immediately (handles refreshes mid-page or #hash loads)
+      // Handle direct clean-URL loads (e.g. /stack, /experience, /projects, /contact) or legacy #hash links
+      const initialSection = this.resolveSectionFromUrl();
+      if (initialSection) {
+        this.setCleanUrl(initialSection);
+        if (initialSection !== 'home') {
+          const el = document.querySelector(`main > #${initialSection}`) || document.getElementById(initialSection);
+          if (el) {
+            this.isClickScrolling = true;
+            setTimeout(() => {
+              el.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' });
+              this.setActive(initialSection);
+              this.cdr.detectChanges();
+              this.isClickScrolling = false;
+            }, 0);
+          }
+        }
+      }
+
+      // Sync active section immediately (handles refreshes mid-page or direct paths)
       requestAnimationFrame(() => {
         this.updateActiveSectionFromScroll(false);
         this.updateIndicator(true);
@@ -665,11 +716,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
       if (el) {
         el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
-      if (window.location.hash !== `#${section}`) {
-        try {
-          history.replaceState(null, '', `#${section}`);
-        } catch (e) { }
-      }
+      this.setCleanUrl(section);
     }
   }
 

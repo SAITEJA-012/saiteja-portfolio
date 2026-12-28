@@ -46,7 +46,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 
             <!-- Primary Pill CTA (one primary: Say hi) + Secondary View Resume -->
             <div class="flex flex-wrap items-center gap-3">
-              <a href="#contact"
+              <a href="/contact"
                  (click)="onSayHiClick($event)"
                  class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#171717] dark:bg-white text-white dark:text-black text-xs sm:text-sm font-medium hover:bg-[#27272a] dark:hover:bg-zinc-200 active:scale-[0.96] transition-all duration-150 ease-out shadow-[0_12px_28px_-10px_rgba(0,0,0,0.28)]">
                 <span>Say hi</span>
@@ -243,9 +243,9 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
     if (contactEl) {
       contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    if (window.location.hash !== '#contact') {
+    if (window.location.pathname !== '/contact' || window.location.hash) {
       try {
-        history.replaceState(null, '', '#contact');
+        history.replaceState(null, '', '/contact');
       } catch (e) { }
     }
 

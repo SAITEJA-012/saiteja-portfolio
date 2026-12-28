@@ -30,9 +30,9 @@
     --border-color: #0a0a0a14;
     --border-hover: #0a0a0a29;
 
-    --text-primary: #171717;
-    --text-secondary: #52525b;
-    --text-muted: #71717a;
+    --text-primary: #0a0a0a;
+    --text-secondary: #3f3f46;
+    --text-muted: #52525b;
 
     --color-bg: var(--bg-page);
     --color-text: var(--text-primary);
@@ -75,9 +75,9 @@
     --border-color: #ffffff14;
     --border-hover: #ffffff24;
 
-    --text-primary: #ededed;
-    --text-secondary: #a1a1aa;
-    --text-muted: #71717a;
+    --text-primary: #f5f5f5;
+    --text-secondary: #d4d4d8;
+    --text-muted: #a1a1aa;
 
     --color-bg: var(--bg-page);
     --color-text: var(--text-primary);
@@ -115,12 +115,18 @@ body {
     min-height: 100vh;
     overflow-x: clip;
     line-height: 1.65;
+    letter-spacing: 0;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
     transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .p-dark body {
     background-color: #000000 !important;
-    color: #ededed;
+    color: #f5f5f5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 /* Scrollbar */

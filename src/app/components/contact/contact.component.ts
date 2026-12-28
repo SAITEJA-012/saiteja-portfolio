@@ -7,25 +7,22 @@ import { FormsModule } from '@angular/forms';
   standalone: true,
   imports: [CommonModule, FormsModule],
   template: `
-    <section id="contact" class="py-16 md:py-24 border-t border-[#0a0a0a14] dark:border-[#ffffff14] relative">
+    <section id="contact" class="py-12 md:py-[4.5rem] border-t border-[#0a0a0a14] dark:border-[#ffffff14] relative">
       <div class="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
 
-        <!-- Section Eyebrow -->
-        <div class="mb-10 scroll-reveal">
-          <div class="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400 mb-1.5">
-            04 // CONNECT
-          </div>
+        <!-- Section Header -->
+        <div class="mb-7 scroll-reveal">
           <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.04em] leading-[1.08] text-[#171717] dark:text-[#ededed]">
-            Get In <span class="parth-editorial-italic font-normal text-4xl sm:text-5xl">Touch</span>
+            Get In <span class="editorial-italic font-normal text-4xl sm:text-5xl">Touch</span>
           </h2>
         </div>
 
-        <!-- 2-Column jooeunlee.com-Inspired Contact Grid (Left Info + Right Terminal Payload) -->
+        <!-- 2-Column Editorial & Terminal Contact Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-10 lg:gap-16 items-start">
 
           <!-- Left Column: Headline, Copy & Monospace Direct Contact Details -->
           <div class="space-y-6 scroll-reveal stagger-1">
-            <div class="flex items-center gap-2.5 text-sm font-mono text-[#0284c7] dark:text-[#38bdf8]">
+            <div class="flex items-center gap-2.5 text-sm font-mono text-[#9a6b08] dark:text-[#e5b84b]">
               <span class="tracking-[-2px] select-none">&mdash;&mdash;</span>
               <span>Contact</span>
             </div>
@@ -41,9 +38,9 @@ import { FormsModule } from '@angular/forms';
             <!-- Monospace Contact Spec Block -->
             <div class="space-y-3 pt-2 font-mono text-xs sm:text-[13px]">
               <div class="flex flex-wrap items-center gap-2.5">
-                <span class="text-[#0284c7] dark:text-[#38bdf8] font-semibold">EMAIL:</span>
+                <span class="text-[#9a6b08] dark:text-[#e5b84b] font-semibold">EMAIL:</span>
                 <a href="mailto:saitejaa.connect@gmail.com"
-                   class="text-[#171717] dark:text-[#f8fafc] hover:text-[#0284c7] dark:hover:text-[#38bdf8] transition-colors">
+                   class="text-[#171717] dark:text-[#f8fafc] hover:text-[#9a6b08] dark:hover:text-[#e5b84b] transition-colors">
                   saitejaa.connect&#64;gmail.com
                 </a>
                 <button
@@ -51,28 +48,28 @@ import { FormsModule } from '@angular/forms';
                   (click)="copyEmail()"
                   [attr.aria-label]="copied ? 'Email copied' : 'Copy email'"
                   [title]="copied ? 'Copied!' : 'Copy email'"
-                  class="p-1.5 rounded-md border border-[#0a0a0a1f] dark:border-[#1e293b] hover:border-[#38bdf8] text-zinc-600 dark:text-zinc-300 transition-colors inline-flex items-center justify-center cursor-pointer"
+                  class="p-1.5 rounded-md border border-[#0a0a0a1f] dark:border-[#1e293b] hover:border-[#e5b84b] text-zinc-600 dark:text-zinc-300 transition-colors inline-flex items-center justify-center cursor-pointer"
                 >
                   <i class="pi text-[11px]" [ngClass]="copied ? 'pi-check text-emerald-500' : 'pi-copy'"></i>
                 </button>
               </div>
 
               <div class="flex flex-wrap items-center gap-2.5">
-                <span class="text-[#0284c7] dark:text-[#38bdf8] font-semibold">RESUME:</span>
+                <span class="text-[#9a6b08] dark:text-[#e5b84b] font-semibold">RESUME:</span>
                 <a
                   href="assets/Saiteja_Database_Developer.pdf"
                   download="Saiteja_Database_Developer.pdf"
                   aria-label="Download Resume"
                   title="Download Resume"
-                  class="px-2.5 py-1 rounded-md border border-[#0a0a0a1f] dark:border-[#1e293b] hover:border-[#38bdf8] text-[#171717] dark:text-[#f8fafc] transition-colors inline-flex items-center gap-1.5 text-xs cursor-pointer"
+                  class="px-2.5 py-1 rounded-md border border-[#0a0a0a1f] dark:border-[#1e293b] hover:border-[#e5b84b] text-[#171717] dark:text-[#f8fafc] transition-colors inline-flex items-center gap-1.5 text-xs cursor-pointer"
                 >
-                  <i class="pi pi-download text-[10px] text-[#e11d48] dark:text-[#fb7185]"></i>
+                  <i class="pi pi-download text-[10px] text-[#9a6b08] dark:text-[#e5b84b]"></i>
                   <span>Download</span>
                 </a>
               </div>
 
               <div class="flex flex-wrap items-center gap-2.5">
-                <span class="text-[#0284c7] dark:text-[#38bdf8] font-semibold">LOCATION:</span>
+                <span class="text-[#9a6b08] dark:text-[#e5b84b] font-semibold">LOCATION:</span>
                 <span class="text-zinc-700 dark:text-[#cbd5e1]">Hyderabad, India &bull; IST</span>
               </div>
             </div>
@@ -99,16 +96,16 @@ import { FormsModule } from '@angular/forms';
 
                 <!-- Init Command Prompt -->
                 <div class="flex flex-wrap items-center gap-x-2 text-xs sm:text-[13px]">
-                  <span class="text-[#38bdf8]">guest&#64;saiteja:~$</span>
+                  <span class="text-[#e5b84b]">guest&#64;saiteja:~$</span>
                   <span class="text-[#f8fafc]">sudo init contact --form</span>
                 </div>
 
                 <!-- NAME Input (label ABOVE vertical line) -->
                 <div>
-                  <label for="term-name" class="block text-[11px] tracking-[0.12em] text-[#38bdf8] uppercase mb-2">
+                  <label for="term-name" class="block text-[11px] tracking-[0.12em] text-[#e5b84b] uppercase mb-2">
                     NAME:
                   </label>
-                  <div class="border-l-2 border-[#334155] focus-within:border-[#38bdf8] pl-3.5 py-1.5 transition-colors">
+                  <div class="border-l-2 border-[#334155] focus-within:border-[#e5b84b] pl-3.5 py-1.5 transition-colors">
                     <input
                       id="term-name"
                       name="name"
@@ -116,17 +113,17 @@ import { FormsModule } from '@angular/forms';
                       required
                       [(ngModel)]="formData.name"
                       placeholder="Enter your name..."
-                      class="w-full bg-transparent border-none outline-none text-[#f8fafc] placeholder-[#64748b] text-xs sm:text-sm caret-[#38bdf8]"
+                      class="w-full bg-transparent border-none outline-none text-[#f8fafc] placeholder-[#64748b] text-base sm:text-sm caret-[#e5b84b]"
                     />
                   </div>
                 </div>
 
                 <!-- EMAIL Input (label ABOVE vertical line) -->
                 <div>
-                  <label for="term-email" class="block text-[11px] tracking-[0.12em] text-[#38bdf8] uppercase mb-2">
+                  <label for="term-email" class="block text-[11px] tracking-[0.12em] text-[#e5b84b] uppercase mb-2">
                     EMAIL:
                   </label>
-                  <div class="border-l-2 border-[#334155] focus-within:border-[#38bdf8] pl-3.5 py-1.5 transition-colors">
+                  <div class="border-l-2 border-[#334155] focus-within:border-[#e5b84b] pl-3.5 py-1.5 transition-colors">
                     <input
                       id="term-email"
                       name="email"
@@ -134,17 +131,17 @@ import { FormsModule } from '@angular/forms';
                       required
                       [(ngModel)]="formData.email"
                       placeholder="your@email.com"
-                      class="w-full bg-transparent border-none outline-none text-[#f8fafc] placeholder-[#64748b] text-xs sm:text-sm caret-[#38bdf8]"
+                      class="w-full bg-transparent border-none outline-none text-[#f8fafc] placeholder-[#64748b] text-base sm:text-sm caret-[#e5b84b]"
                     />
                   </div>
                 </div>
 
                 <!-- MESSAGE Textarea (label ABOVE vertical line) -->
                 <div>
-                  <label for="term-message" class="block text-[11px] tracking-[0.12em] text-[#38bdf8] uppercase mb-2">
+                  <label for="term-message" class="block text-[11px] tracking-[0.12em] text-[#e5b84b] uppercase mb-2">
                     MESSAGE:
                   </label>
-                  <div class="border-l-2 border-[#334155] focus-within:border-[#38bdf8] pl-3.5 py-1.5 transition-colors">
+                  <div class="border-l-2 border-[#334155] focus-within:border-[#e5b84b] pl-3.5 py-1.5 transition-colors">
                     <textarea
                       id="term-message"
                       name="message"
@@ -152,7 +149,7 @@ import { FormsModule } from '@angular/forms';
                       required
                       [(ngModel)]="formData.message"
                       placeholder="Type your message here..."
-                      class="w-full bg-transparent border-none outline-none text-[#f8fafc] placeholder-[#64748b] text-xs sm:text-sm caret-[#38bdf8] resize-none leading-relaxed"
+                      class="w-full bg-transparent border-none outline-none text-[#f8fafc] placeholder-[#64748b] text-base sm:text-sm caret-[#e5b84b] resize-none leading-relaxed"
                     ></textarea>
                   </div>
                 </div>
@@ -173,7 +170,7 @@ import { FormsModule } from '@angular/forms';
                   <button
                     type="submit"
                     [disabled]="status === 'sending'"
-                    class="w-full px-6 py-3 rounded border border-[#38bdf8] text-[#38bdf8] font-mono text-xs tracking-[0.14em] uppercase bg-transparent hover:bg-[#38bdf8]/10 hover:shadow-[0_0_15px_rgba(56,189,248,0.3)] active:scale-[0.99] disabled:border-[#334155] disabled:text-[#64748b] disabled:bg-[#0f172a] disabled:cursor-not-allowed transition-all duration-150 ease-out cursor-pointer"
+                    class="w-full px-6 py-3 rounded border border-[#e5b84b] text-[#e5b84b] font-mono text-xs tracking-[0.14em] uppercase bg-transparent hover:bg-[#e5b84b]/10 hover:shadow-[0_0_15px_rgba(229,184,75,0.28)] active:scale-[0.99] disabled:border-[#334155] disabled:text-[#64748b] disabled:bg-[#0f172a] disabled:cursor-not-allowed transition-all duration-150 ease-out cursor-pointer"
                   >
                     {{ status === 'sending' ? '[ PUSHING... ]' : '[ COMMIT & PUSH ]' }}
                   </button>
@@ -202,15 +199,40 @@ export class ContactComponent {
   constructor(private cdr: ChangeDetectorRef) { }
 
   copyEmail(): void {
-    if (!navigator.clipboard?.writeText) return;
-    navigator.clipboard.writeText('saitejaa.connect@gmail.com').then(() => {
+    const email = 'saitejaa.connect@gmail.com';
+    const markCopied = () => {
       this.copied = true;
       this.cdr.detectChanges();
       setTimeout(() => {
         this.copied = false;
         this.cdr.detectChanges();
       }, 2000);
-    }).catch(err => console.warn('Copy email failed:', err));
+    };
+
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(email)
+        .then(markCopied)
+        .catch(() => this.fallbackCopyText(email, markCopied));
+    } else {
+      this.fallbackCopyText(email, markCopied);
+    }
+  }
+
+  private fallbackCopyText(text: string, onSuccess: () => void): void {
+    try {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(textarea);
+      if (ok) onSuccess();
+    } catch (err) {
+      console.warn('Copy email fallback failed:', err);
+    }
   }
 
   async onSubmit(): Promise<void> {

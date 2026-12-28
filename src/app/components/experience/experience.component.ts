@@ -25,34 +25,28 @@ interface CompanyExperience {
   standalone: true,
   imports: [CommonModule],
   template: `
-    <section #expSection id="experience" class="py-16 md:py-24 border-t border-[#0a0a0a14] dark:border-[#ffffff14] relative">
+    <section #expSection id="experience" class="py-12 md:py-[4.5rem] border-t border-[#0a0a0a14] dark:border-[#ffffff14] relative">
       <div class="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
 
         <!-- Mobile-only Section Header (< lg) -->
-        <div class="lg:hidden mb-10 scroll-reveal">
-          <div class="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400 mb-1.5">
-            02 // CAREER
-          </div>
+        <div class="lg:hidden mb-7 scroll-reveal">
           <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.04em] leading-[1.08] text-[#171717] dark:text-[#ededed]">
-            Work <span class="parth-editorial-italic font-normal text-4xl sm:text-5xl">Experience</span>
+            Work <span class="editorial-italic font-normal text-4xl sm:text-5xl">Experience</span>
           </h2>
-          <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-2">
+          <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-1.5">
             Roles, growth trajectory, and key engineering impact.
           </p>
         </div>
 
-        <!-- 2-Column Layout: Sticky Vertically-Centered Timeline (Left) + Scrolling Cards (Right) -->
+        <!-- 2-Column Layout: Sticky Timeline (Left) + Scrolling Cards (Right) -->
         <div class="grid grid-cols-1 lg:grid-cols-[270px_1fr] xl:grid-cols-[310px_1fr] gap-8 lg:gap-14 items-start">
 
-          <!-- Left Column (Desktop): Heading + Vertically Centered Scroll-Linked Timeline -->
-          <aside class="hidden lg:block sticky top-1/2 -translate-y-1/2 self-start py-4" aria-label="Career timeline">
+          <!-- Left Column (Desktop): Heading + Sticky Scroll-Linked Timeline -->
+          <aside class="hidden lg:block sticky top-28 self-start py-2" aria-label="Career timeline">
             <!-- Section Header pinned cleanly with the timeline -->
-            <div class="mb-9">
-              <div class="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400 mb-1.5">
-                02 // CAREER
-              </div>
+            <div class="mb-8">
               <h2 class="text-3xl xl:text-4xl font-semibold tracking-[-0.04em] leading-[1.06] text-[#171717] dark:text-[#ededed]">
-                Work <span class="parth-editorial-italic font-normal text-4xl xl:text-5xl">Experience</span>
+                Work <span class="editorial-italic font-normal text-4xl xl:text-5xl">Experience</span>
               </h2>
             </div>
 
@@ -68,7 +62,7 @@ interface CompanyExperience {
               <div
                 #fillLine
                 class="absolute left-[8px] -translate-x-1/2 top-[22px] bottom-[22px] w-[2px] rounded-full origin-top will-change-transform"
-                style="background: linear-gradient(to bottom, #10b981, #fb7185, #6366f1); transform: translateX(-50%) scaleY(0);"
+                style="background: linear-gradient(to bottom, #10b981, #e5b84b, #9a6b08); transform: translateX(-50%) scaleY(0);"
                 aria-hidden="true"
               ></div>
 
@@ -116,8 +110,8 @@ interface CompanyExperience {
             </div>
           </aside>
 
-          <!-- Right Column: Experience Cards Scrolling Smoothly Past the Centered Timeline -->
-          <div class="relative pl-6 sm:pl-8 lg:pl-0 lg:py-[14vh]">
+          <!-- Right Column: Experience Cards Scrolling Smoothly Past the Timeline -->
+          <div class="relative pl-6 sm:pl-8 lg:pl-0 lg:py-2">
 
             <!-- Mobile-only slim left rail (< lg) -->
             <div

@@ -7,40 +7,39 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
   imports: [CommonModule],
   template: `
     <!-- =====================================================================
-         PAGE 1: NEW FULL-VIEWPORT HERO (60% Content / 40% Sticker Portrait Card)
-         Typography: parthh.in (Outfit + Instrument Serif italic)
-         Motion & Stickers: exact Sakshi Patel pointer-parallax + sheen + float
-         (No dragging, no DSA badge, no JS badge, clickable "Say hi" on portrait)
+         PAGE 1: FULL-VIEWPORT HERO (60% Content / 40% Portrait Card)
+         Typography: Outfit + Instrument Serif italic
+         Motion & Badges: pointer-parallax + 3D tilt + floating sticker badges
          ===================================================================== -->
-    <section #heroSection id="home" class="min-h-[100dvh] flex items-center pt-24 pb-28 lg:pt-28 lg:pb-32 relative overflow-x-clip">
+    <section #heroSection id="home" class="min-h-[100dvh] flex items-center pt-24 pb-32 sm:pb-24 lg:pb-20 relative overflow-x-clip">
       <div class="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
         <div class="grid grid-cols-1 lg:grid-cols-[60fr_40fr] items-center gap-16 lg:gap-10 xl:gap-14">
 
-          <!-- Left Column (60%): Parth Display Typography + Sakshi-Inspired Intro -->
+          <!-- Left Column (60%): Display Typography + Intro -->
           <div class="flex flex-col items-start">
 
             <!-- Subtle Availability Pill -->
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-[#111113]/90 border border-[#0a0a0a14] dark:border-[#ffffff14] shadow-xs mb-6 sm:mb-8">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-[#111113]/90 border border-[#0a0a0a14] dark:border-[#ffffff14] shadow-sm mb-6 sm:mb-8">
               <span class="gold-pulse-dot"></span>
               <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-600 dark:text-zinc-300">
                 Open for opportunities &bull; Hyderabad, India
               </span>
             </div>
 
-            <!-- Oversized Wordmark (parthh.in style) -->
-            <h1 class="parth-hero-wordmark mb-5 sm:mb-6">
+            <!-- Oversized Wordmark -->
+            <h1 class="hero-wordmark mb-5 sm:mb-6">
               SAITEJA
             </h1>
 
-            <!-- parthh.in Subtitle Treatment -->
+            <!-- Editorial Subtitle Treatment -->
             <p class="text-xs sm:text-sm md:text-[15px] tracking-[0.18em] uppercase text-zinc-600 dark:text-zinc-400 font-medium leading-relaxed max-w-2xl mb-6 sm:mb-7">
               I CODE AND SCALE DATA SYSTEMS THAT
-              <span class="parth-editorial-italic normal-case tracking-normal text-[1.9rem] sm:text-[2.35rem] md:text-[2.75rem] leading-none inline-block align-baseline ml-1">
+              <span class="editorial-italic normal-case tracking-normal text-[1.9rem] sm:text-[2.35rem] md:text-[2.75rem] leading-none inline-block align-baseline ml-1">
                 deliver real impact.
               </span>
             </p>
 
-            <!-- Sakshi Patel Inspired Conversational Intro -->
+            <!-- Conversational Intro -->
             <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl mb-8">
               Hi, I&rsquo;m Saiteja Athmakuri &mdash; a Database Developer &amp; Software Engineer who loves turning complex schemas, slow queries, and cloud migrations into fast, dependable systems people can rely on.
             </p>
@@ -53,7 +52,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
               </a>
               <a href="assets/Saiteja_Database_Developer.pdf" target="_blank" rel="noopener noreferrer"
                  class="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#0a0a0a24] dark:border-[#ffffff20] bg-white/75 dark:bg-[#111113]/80 text-[#171717] dark:text-[#ededed] text-xs sm:text-sm font-medium hover:bg-black/[0.04] dark:hover:bg-white/[0.06] hover:border-[#0a0a0a38] dark:hover:border-[#ffffff38] active:scale-[0.96] transition-all duration-150 ease-out">
-                <i class="pi pi-file-pdf text-[11px] text-[#e11d48] dark:text-[#fb7185]"></i>
+                <i class="pi pi-file-pdf text-[11px] text-[#9a6b08] dark:text-[#e5b84b]"></i>
                 <span>Resume</span>
                 <i class="pi pi-arrow-up-right text-[10px] text-zinc-400 group-hover:text-[#171717] dark:group-hover:text-white transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
               </a>
@@ -66,7 +65,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
                 <div class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1">Enterprise Software</div>
               </div>
               <div class="metric-cell px-4 py-4 sm:px-5 sm:py-5 rounded-tr-2xl sm:rounded-none bg-white/95 dark:bg-[#111113]/95 cursor-default">
-                <div class="text-xl sm:text-2xl font-mono font-medium tabular-nums text-[#e11d48] dark:text-[#fb7185]">+35%</div>
+                <div class="text-xl sm:text-2xl font-mono font-medium tabular-nums text-[#9a6b08] dark:text-[#e5b84b]">+35%</div>
                 <div class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1">DB Performance</div>
               </div>
               <div class="metric-cell px-4 py-4 sm:px-5 sm:py-5 rounded-bl-2xl sm:rounded-none bg-white/95 dark:bg-[#111113]/95 cursor-default">
@@ -74,27 +73,27 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
                 <div class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1">AI Precision</div>
               </div>
               <div class="metric-cell px-4 py-4 sm:px-5 sm:py-5 rounded-br-2xl sm:rounded-r-2xl bg-white/95 dark:bg-[#111113]/95 cursor-default">
-                <div class="text-xl sm:text-2xl font-mono font-medium tabular-nums text-[#e11d48] dark:text-[#fb7185]">Top 15%</div>
+                <div class="text-xl sm:text-2xl font-mono font-medium tabular-nums text-[#9a6b08] dark:text-[#e5b84b]">Top 15%</div>
                 <div class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1">ICMDRI Research</div>
               </div>
             </div>
 
           </div>
 
-          <!-- Right Column (40%): Exact Sakshi Patel Pointer-Parallax Portrait Card & Floating Stickers -->
+          <!-- Right Column (40%): Pointer-Parallax Portrait Card & Floating Badges -->
           <div class="relative flex items-center justify-center py-8 sm:py-12">
-            <div class="relative w-[290px] sm:w-[335px] lg:w-[345px] xl:w-[375px] select-none">
+            <div class="relative w-[250px] sm:w-[335px] lg:w-[345px] xl:w-[375px] select-none">
 
-              <!-- ===== THE TILTED PORTRAIT CARD (--d: 12, crisp 3D tilt + inner photo parallax, no light overlay) ===== -->
-              <div class="sakshi-px relative z-10" style="--d: 12;">
-                <div class="sakshi-tilt sakshi-card overflow-hidden" style="--r: -3deg;">
+              <!-- ===== THE TILTED PORTRAIT CARD (--d: 12, crisp 3D tilt + inner photo parallax) ===== -->
+              <div class="parallax-layer relative z-10" style="--d: 12;">
+                <div class="tilt-card portrait-card overflow-hidden" style="--r: -3deg;">
                   <!-- Portrait Area: Clean Natural Photo with Subtle Inner Depth Movement & 1px Inner Edge -->
                   <div class="relative aspect-[4/4.35] w-full overflow-hidden bg-[#2b211c] outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10">
                     <img
                       src="assets/saiteja-profile.jpg"
                       alt="Saiteja Athmakuri"
                       draggable="false"
-                      class="sakshi-img-parallax relative z-10 w-full h-full object-cover object-[50%_72%] pointer-events-none select-none"
+                      class="portrait-img-parallax relative z-10 w-full h-full object-cover object-[50%_72%] pointer-events-none select-none"
                     />
                   </div>
 
@@ -110,35 +109,35 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
                 </div>
               </div>
 
-              <!-- ===== LAYERED PARALLAX + FLOATING BADGES (exact Sakshi --d depths & float loops) ===== -->
+              <!-- ===== LAYERED PARALLAX + FLOATING BADGES ===== -->
 
               <!-- 1. Top-Center Circle: "{ }" (Mint, --d: 36) -->
               <div class="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 z-20">
-                <div class="sakshi-px" style="--d: 36;">
-                  <div class="sakshi-float sakshi-badge-mint w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center font-mono text-sm sm:text-base font-extrabold" style="--r: 6deg; --t: 6.5s; --dl: -1.2s;">
+                <div class="parallax-layer" style="--d: 36;">
+                  <div class="badge-float badge-mint w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center font-mono text-sm sm:text-base font-extrabold" style="--r: 6deg; --t: 6.5s; --dl: -1.2s;">
                     &#123; &#125;
                   </div>
                 </div>
               </div>
 
               <!-- 2. Top-Right Speech Bubble: "Hey, Buddy! 👋" (Pink, --d: 26) -->
-              <div class="sakshi-px pointer-events-none absolute -top-5 -right-5 sm:-right-10 z-20" style="--d: 26;">
-                <div class="sakshi-float sakshi-badge-pink px-3.5 py-1.5 rounded-2xl text-[11px] sm:text-xs font-bold whitespace-nowrap relative" style="--r: 3deg; --t: 7.4s; --dl: -0.5s;">
+              <div class="parallax-layer pointer-events-none absolute -top-5 -right-3 sm:-right-10 z-20" style="--d: 26;">
+                <div class="badge-float badge-pink px-3.5 py-1.5 rounded-2xl text-[11px] sm:text-xs font-bold whitespace-nowrap relative" style="--r: 3deg; --t: 7.4s; --dl: -0.5s;">
                   Hey, Buddy! 👋
                   <span class="absolute -bottom-1.5 left-4 w-3 h-3 rotate-45 bg-[#ff9ec7] border-r-[2.5px] border-b-[2.5px] border-[#15121a]"></span>
                 </div>
               </div>
 
-              <!-- 3. Upper-Left Circle: "</>" (Lavender, --d: 42 — swapped with Lets build card) -->
-              <div class="sakshi-px pointer-events-none absolute top-[14%] -left-7 sm:-left-12 z-20" style="--d: 42;">
-                <div class="sakshi-float sakshi-badge-lavender w-12 h-12 sm:w-[54px] sm:h-[54px] rounded-full flex items-center justify-center font-mono text-xs sm:text-sm font-extrabold" style="--r: -6deg; --t: 6.2s; --dl: -3s;">
+              <!-- 3. Upper-Left Circle: "</>" (Lavender, --d: 42) -->
+              <div class="parallax-layer pointer-events-none absolute top-[14%] -left-4 sm:-left-12 z-20" style="--d: 42;">
+                <div class="badge-float badge-lavender w-12 h-12 sm:w-[54px] sm:h-[54px] rounded-full flex items-center justify-center font-mono text-xs sm:text-sm font-extrabold" style="--r: -6deg; --t: 6.2s; --dl: -3s;">
                   &lt;/&gt;
                 </div>
               </div>
 
-              <!-- 4. Mid-Left Card: "✓ Lets build something! Together." (Cream + Mint Check, --d: 22 — swapped with </>) -->
-              <div class="sakshi-px pointer-events-none absolute top-[53%] -left-8 sm:-left-16 z-20" style="--d: 22;">
-                <div class="sakshi-float sakshi-badge-cream flex items-center gap-2 px-2.5 py-2 sm:px-3 sm:py-2.5 rounded-2xl max-w-[162px] sm:max-w-[178px]" style="--r: -2deg; --t: 8s; --dl: -2.1s;">
+              <!-- 4. Mid-Left Card: "✓ Lets build something! Together." (Cream + Mint Check, --d: 22) -->
+              <div class="parallax-layer pointer-events-none absolute top-[53%] -left-5 sm:-left-16 z-20" style="--d: 22;">
+                <div class="badge-float badge-cream flex items-center gap-2 px-2.5 py-2 sm:px-3 sm:py-2.5 rounded-2xl max-w-[148px] sm:max-w-[178px]" style="--r: -2deg; --t: 8s; --dl: -2.1s;">
                   <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-[#8eebc4] border-2 border-[#15121a] flex items-center justify-center shrink-0 text-[11px] font-black text-[#15121a]">
                     &#10003;
                   </span>
@@ -149,21 +148,21 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
                 </div>
               </div>
 
-              <!-- 5. Mid-Right Cluster: ";" (Pink Circle, --d: 48) + spaced "Aww! I'm glad to see you here. 🤗" (Cream, --d: 18) -->
-              <div class="sakshi-px pointer-events-none absolute top-[34%] -right-4 sm:-right-7 z-30" style="--d: 48;">
-                <div class="sakshi-float sakshi-badge-pink w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center font-mono text-base sm:text-lg font-extrabold" style="--r: 6deg; --t: 6s; --dl: -1.7s;">
+              <!-- 5. Mid-Right Cluster: ";" (Pink Circle, --d: 48) + "Aww! I'm glad to see you here. 🤗" (Cream, --d: 18) -->
+              <div class="parallax-layer pointer-events-none absolute top-[34%] -right-4 sm:-right-7 z-30" style="--d: 48;">
+                <div class="badge-float badge-pink w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center font-mono text-base sm:text-lg font-extrabold" style="--r: 6deg; --t: 6s; --dl: -1.7s;">
                   ;
                 </div>
               </div>
-              <div class="sakshi-px pointer-events-none absolute top-[56%] -right-5 sm:-right-12 z-20" style="--d: 18;">
-                <div class="sakshi-float sakshi-badge-cream px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-[11px] font-bold whitespace-nowrap" style="--r: 2deg; --t: 7.8s; --dl: -0.9s;">
+              <div class="parallax-layer pointer-events-none absolute top-[56%] -right-3 sm:-right-12 z-20" style="--d: 18;">
+                <div class="badge-float badge-cream px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[9.5px] sm:text-[11px] font-bold whitespace-nowrap" style="--r: 2deg; --t: 7.8s; --dl: -0.9s;">
                   Aww! I&rsquo;m glad to see you here. 🤗
                 </div>
               </div>
 
-              <!-- 6. Bottom-Right Rotating Circular Stamp (lowered so DEVELOPER pill stays clear, --d: 14) -->
+              <!-- 6. Bottom-Right Rotating Circular Stamp (--d: 14) -->
               <!-- Outer ring & curved text spin; inner smiley face stays upright & stationary -->
-              <div class="sakshi-px pointer-events-none absolute -bottom-[110px] -right-4 sm:-bottom-[128px] sm:-right-10 z-20 w-[104px] h-[104px] sm:w-[126px] sm:h-[126px] flex items-center justify-center drop-shadow-[3px_3px_0px_#15121a]" style="--d: 14;">
+              <div class="parallax-layer pointer-events-none absolute -bottom-[96px] -right-3 sm:-bottom-[128px] sm:-right-10 z-20 w-[96px] h-[96px] sm:w-[126px] sm:h-[126px] flex items-center justify-center drop-shadow-[3px_3px_0px_#15121a]" style="--d: 14;">
                 <!-- Spinning outer ring + curved text -->
                 <svg viewBox="0 0 140 140" class="w-full h-full animate-slow-spin">
                   <defs>

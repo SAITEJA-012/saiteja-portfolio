@@ -29,24 +29,24 @@ interface NavItem {
   standalone: true,
   imports: [CommonModule, FormsModule, HeroComponent, AboutComponent, ExperienceComponent, ProjectsComponent, ContactComponent, StarFieldComponent, AiAssistantComponent, CustomCursorComponent],
   template: `
-    <!-- Interactive Golden Comet Cursor Trail (like andriiponomarenko.vercel.app) -->
+    <!-- Interactive Particle Cursor Trail -->
     <app-custom-cursor></app-custom-cursor>
 
     <!-- Moving & Twinkling Star Field Background Animation -->
     <app-star-field></app-star-field>
 
-    <!-- Outer Guardrail Frame (parthh.in proportions with diagonal cross-line rails) -->
+    <!-- Outer Guardrail Frame (diagonal cross-line rails) -->
     <div class="guardrail-frame" aria-hidden="true">
       <div class="guardrail-rail guardrail-rail-left"></div>
       <div class="guardrail-rail guardrail-rail-right"></div>
     </div>
 
-    <div class="min-h-screen bg-transparent font-sans flex flex-col relative z-10">
+    <div class="min-h-screen bg-transparent font-sans flex flex-col">
       
-      <!-- Subtle top legibility scrim (keeps header floating & open like parthh.in) -->
-      <div class="parth-header-scrim" aria-hidden="true"></div>
+      <!-- Subtle top legibility scrim (keeps header floating & open) -->
+      <div class="header-scrim" aria-hidden="true"></div>
 
-      <!-- parthh.in-Style Floating 3-Slot Header Navigation (No "More" / No "Book a Call") -->
+      <!-- Floating 3-Slot Header Navigation -->
       <header class="fixed top-0 left-0 right-0 z-[100] pt-3.5 sm:pt-4 pointer-events-none">
         <div class="guardrail-header-inner flex items-center justify-between sm:grid sm:grid-cols-[1fr_auto_1fr] gap-3">
           
@@ -58,10 +58,10 @@ interface NavItem {
           </div>
 
           <!-- Center Slot: Floating Glass Pill Nav with Overshoot Spring Active Indicator + Theme Toggle -->
-          <nav #navBar aria-label="Primary navigation" class="hidden sm:flex items-center justify-self-center gap-0.5 p-1.5 rounded-full parth-nav-glass pointer-events-auto relative">
+          <nav #navBar aria-label="Primary navigation" class="hidden sm:flex items-center justify-self-center gap-0.5 p-1.5 rounded-full nav-glass pointer-events-auto relative">
             <!-- Animated Sliding Active Pill -->
             <span
-              class="parth-nav-indicator"
+              class="nav-indicator"
               [class.is-ready]="indicatorReady"
               [style.width.px]="indicatorWidth"
               [style.transform]="'translate3d(' + indicatorLeft + 'px, 0, 0)'"
@@ -73,20 +73,20 @@ interface NavItem {
                [href]="item.href"
                (click)="onNavClick(item.id, $event)"
                [class.is-active]="activeSection === item.id"
-               class="parth-nav-link relative z-10 px-3.5 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap select-none">
+               class="nav-link relative z-10 px-3.5 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap select-none">
               {{ item.label }}
             </a>
 
             <!-- Subtle Hairline Divider -->
             <span class="h-4 w-px bg-black/10 dark:bg-white/15 mx-1.5 shrink-0" aria-hidden="true"></span>
 
-            <!-- Theme Toggle inside Pill (parthh.in placement + circular reveal) -->
+            <!-- Theme Toggle inside Pill (circular reveal) -->
             <button
               type="button"
               (click)="toggleTheme($event)"
               [attr.aria-label]="isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'"
               title="Toggle Theme"
-              class="parth-icon-btn w-8 h-8 rounded-full flex items-center justify-center text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white shrink-0">
+              class="nav-icon-btn w-8 h-8 rounded-full flex items-center justify-center text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white shrink-0">
               <i class="pi text-[13px] transition-transform duration-300" [ngClass]="isDarkMode ? 'pi-sun rotate-0' : 'pi-moon -rotate-12'"></i>
             </button>
           </nav>
@@ -99,7 +99,7 @@ interface NavItem {
               (click)="toggleTheme($event)"
               [attr.aria-label]="isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'"
               title="Toggle Theme"
-              class="sm:hidden w-9 h-9 rounded-full parth-nav-glass flex items-center justify-center text-neutral-700 dark:text-neutral-200 hover:text-neutral-950 dark:hover:text-white transition-transform duration-200 active:scale-95">
+              class="sm:hidden w-9 h-9 rounded-full nav-glass flex items-center justify-center text-neutral-700 dark:text-neutral-200 hover:text-neutral-950 dark:hover:text-white transition-transform duration-200 active:scale-95">
               <i class="pi text-xs" [ngClass]="isDarkMode ? 'pi-sun' : 'pi-moon'"></i>
             </button>
 
@@ -109,7 +109,7 @@ interface NavItem {
               (click)="openSearch()"
               aria-label="Open Command Menu"
               title="Command Menu (Ctrl+K / ⌘K)"
-              class="parth-cmd-btn w-9 h-9 rounded-full parth-nav-glass flex items-center justify-center text-neutral-700 dark:text-neutral-200 hover:text-neutral-950 dark:hover:text-white">
+              class="cmd-trigger-btn w-9 h-9 rounded-full nav-glass flex items-center justify-center text-neutral-700 dark:text-neutral-200 hover:text-neutral-950 dark:hover:text-white">
               <span class="text-[15px] leading-none font-sans">⌘</span>
             </button>
 
@@ -118,8 +118,9 @@ interface NavItem {
               type="button"
               (click)="toggleMenu($event)"
               aria-label="Toggle Menu"
+              [attr.aria-expanded]="isMenuOpen"
               title="Menu"
-              class="sm:hidden w-9 h-9 rounded-full parth-nav-glass flex items-center justify-center text-neutral-700 dark:text-neutral-200 hover:text-neutral-950 dark:hover:text-white transition-transform duration-200 active:scale-95">
+              class="sm:hidden w-9 h-9 rounded-full nav-glass flex items-center justify-center text-neutral-700 dark:text-neutral-200 hover:text-neutral-950 dark:hover:text-white transition-transform duration-200 active:scale-95">
               <i class="pi text-xs" [ngClass]="isMenuOpen ? 'pi-times' : 'pi-bars'"></i>
             </button>
           </div>
@@ -130,14 +131,14 @@ interface NavItem {
       <!-- Mobile Dropdown Menu -->
       <div *ngIf="isMenuOpen" 
            (click)="$event.stopPropagation()"
-           class="fixed top-16 right-4 z-[120] w-52 parth-nav-glass rounded-2xl p-2.5 flex flex-col gap-1 sm:hidden text-[13px] font-sans">
+           class="fixed top-16 right-4 z-[120] w-52 nav-glass rounded-2xl p-2.5 flex flex-col gap-1 sm:hidden text-[13px] font-sans">
         <a *ngFor="let item of navItems"
            [href]="item.href"
            (click)="onNavClick(item.id, $event); closeMenu()"
            [ngClass]="activeSection === item.id ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 font-semibold' : 'text-neutral-700 dark:text-neutral-300 hover:bg-black/5 dark:hover:bg-white/10'"
            class="px-3.5 py-2 rounded-xl transition-colors">{{ item.label }}</a>
         <div class="border-t border-black/10 dark:border-white/10 pt-1.5 mt-1">
-          <a href="assets/Saiteja_Database_Developer.pdf" target="_blank" (click)="closeMenu()" class="px-3.5 py-2 rounded-xl text-[#e11d48] dark:text-[#fb7185] font-semibold flex items-center justify-between hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+          <a href="assets/Saiteja_Database_Developer.pdf" target="_blank" (click)="closeMenu()" class="px-3.5 py-2 rounded-xl text-[#9a6b08] dark:text-[#e5b84b] font-semibold flex items-center justify-between hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
             <span>Resume</span>
             <i class="pi pi-download text-[10px]"></i>
           </a>
@@ -145,7 +146,7 @@ interface NavItem {
       </div>
 
       <!-- Main Content Container (centered inside guardrail frame, inner sections unchanged) -->
-      <main class="flex-grow guardrail-content">
+      <main class="flex-grow guardrail-content relative z-10">
         <app-hero id="home"></app-hero>
         <app-about id="about"></app-about>
         <app-experience id="experience"></app-experience>
@@ -153,46 +154,46 @@ interface NavItem {
         <app-contact id="contact"></app-contact>
       </main>
 
-      <!-- Minimalist Footer (parthh.in social icons & animations) -->
-      <footer class="border-t border-black/5 dark:border-neutral-900 py-8 text-xs font-mono text-neutral-500 guardrail-content transition-colors duration-500">
+      <!-- Minimalist Footer -->
+      <footer class="border-t border-black/5 dark:border-neutral-900 py-8 text-xs font-mono text-neutral-500 guardrail-content relative z-10 transition-colors duration-500">
         <div class="w-full px-5 sm:px-8 lg:px-12 xl:px-16 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>&copy; 2026 Saiteja Athmakuri</div>
           <div class="flex items-center gap-4">
             <a href="https://github.com/SAITEJA-012" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"
-               class="parth-social-icon w-6 h-6 shrink-0 text-neutral-500 hover:text-green-600 dark:hover:text-green-500">
+               class="social-icon-link w-6 h-6 shrink-0 text-neutral-500 hover:text-green-600 dark:hover:text-green-500">
               <svg class="w-5 h-5 block" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
               </svg>
             </a>
             <a href="https://linkedin.com/in/saitejaathmakuri/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"
-               class="parth-social-icon w-6 h-6 shrink-0 text-neutral-500 hover:text-[#0A66C2]">
+               class="social-icon-link w-6 h-6 shrink-0 text-neutral-500 hover:text-[#0A66C2]">
               <svg class="w-5 h-5 block" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
               </svg>
             </a>
             <!-- TODO: Add your X profile URL below -->
             <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"
-               class="parth-social-icon w-6 h-6 shrink-0 text-neutral-500 hover:text-black dark:hover:text-white">
+               class="social-icon-link w-6 h-6 shrink-0 text-neutral-500 hover:text-black dark:hover:text-white">
               <svg class="w-5 h-5 block" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
               </svg>
             </a>
             <!-- TODO: Add your Telegram profile URL below -->
             <a href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram"
-               class="parth-social-icon w-6 h-6 shrink-0 text-neutral-500 hover:text-[#26A5E4]">
+               class="social-icon-link w-6 h-6 shrink-0 text-neutral-500 hover:text-[#26A5E4]">
               <svg class="w-5 h-5 block" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
               </svg>
             </a>
             <!-- TODO: Add your Instagram profile URL below -->
             <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"
-               class="parth-social-icon w-6 h-6 shrink-0 text-neutral-500 hover:text-[#E4405F]">
+               class="social-icon-link w-6 h-6 shrink-0 text-neutral-500 hover:text-[#E4405F]">
               <svg class="w-5 h-5 block" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
               </svg>
             </a>
             <a href="mailto:saitejaa.connect@gmail.com" aria-label="Email" title="Email"
-               class="parth-social-icon w-6 h-6 shrink-0 text-neutral-500 hover:text-[#EA4335]">
+               class="social-icon-link w-6 h-6 shrink-0 text-neutral-500 hover:text-[#EA4335]">
               <svg class="w-[23px] h-[23px] block" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
               </svg>
@@ -202,10 +203,10 @@ interface NavItem {
       </footer>
 
       <!-- Search Modal -->
-      <div *ngIf="isSearchOpen" class="fixed inset-0 z-[150] flex items-start justify-center pt-[15vh] px-4">
-        <div class="absolute inset-0 bg-black/40 backdrop-blur-xs transition-opacity" (click)="closeSearch()"></div>
+      <div *ngIf="isSearchOpen" class="fixed inset-0 z-[150] flex items-start justify-center pt-[10vh] sm:pt-[15vh] px-4">
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity" (click)="closeSearch()"></div>
         
-        <div class="relative w-full max-w-xl bg-white dark:bg-[#111113] border border-[#0a0a0a14] dark:border-[#ffffff14] rounded-2xl shadow-[0_24px_64px_-16px_rgba(15,23,42,0.28),0_2px_6px_rgba(15,23,42,0.08)] dark:shadow-[0_28px_72px_-16px_rgba(0,0,0,0.82)] overflow-hidden flex flex-col max-h-[70vh] font-sans">
+        <div class="relative w-full max-w-xl bg-white dark:bg-[#111113] border border-[#0a0a0a14] dark:border-[#ffffff14] rounded-2xl shadow-[0_24px_64px_-16px_rgba(15,23,42,0.28),0_2px_6px_rgba(15,23,42,0.08)] dark:shadow-[0_28px_72px_-16px_rgba(0,0,0,0.82)] overflow-hidden flex flex-col max-h-[80dvh] sm:max-h-[70vh] font-sans">
           
           <div class="flex items-center px-4 py-3 border-b border-[#0a0a0a14] dark:border-[#ffffff14] focus-within:border-zinc-400 dark:focus-within:border-zinc-600 transition-colors">
             <i class="pi pi-search text-zinc-400 mr-2.5 text-sm"></i>
@@ -215,10 +216,10 @@ interface NavItem {
               [(ngModel)]="searchQuery" 
               (ngModelChange)="onSearchChange()" 
               placeholder="Search projects, skills, experience, or ask..." 
-              class="w-full bg-transparent border-none outline-none focus:outline-none text-[#171717] dark:text-[#ededed] text-sm placeholder-zinc-400 cursor-text caret-[#171717] dark:caret-white" 
+              class="w-full bg-transparent border-none outline-none focus:outline-none text-[#171717] dark:text-[#ededed] text-base sm:text-sm placeholder-zinc-400 cursor-text caret-[#171717] dark:caret-white" 
               autofocus
             >
-            <button (click)="closeSearch()" class="text-[11px] font-mono px-1.5 py-0.5 bg-[#f4f4f5] dark:bg-[#18181b] text-zinc-500 rounded">ESC</button>
+            <button type="button" (click)="closeSearch()" class="text-[11px] font-mono px-1.5 py-0.5 bg-[#f4f4f5] dark:bg-[#18181b] text-zinc-500 rounded shrink-0">ESC</button>
           </div>
 
           <div class="p-4 overflow-y-auto space-y-3">
@@ -235,7 +236,7 @@ interface NavItem {
               <a *ngFor="let r of filteredResults" [href]="r.link" (click)="navigateToItem(r.link, $event)" class="block p-3 rounded-xl hover:bg-[#f4f4f5] dark:hover:bg-[#18181b] border border-transparent hover:border-[#0a0a0a14] dark:hover:border-[#ffffff14] transition-all cursor-pointer">
                 <div class="flex items-center justify-between text-xs font-semibold text-[#171717] dark:text-[#ededed]">
                   <span>{{ r.title }}</span>
-                  <span class="text-[10px] font-mono text-[#e11d48] dark:text-[#fb7185]">{{ r.category }}</span>
+                  <span class="text-[10px] font-mono text-[#9a6b08] dark:text-[#e5b84b]">{{ r.category }}</span>
                 </div>
                 <div class="text-[11px] text-zinc-500 mt-0.5">{{ r.description }}</div>
               </a>
@@ -286,7 +287,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
 
   quickPrompts = [
     'Featured Projects',
-    'Enterprise PL/SQL Migrations',
+    'PennyPath Expense Tracker',
     'Food AI Research (ICMDRI)',
     'Java Spring Boot & AWS',
     'Database Developer Experience'
@@ -295,11 +296,18 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   knowledgeBase: SearchItem[] = [
     // --- Projects ---
     {
-      title: 'Enterprise PL/SQL Migration Toolkit',
+      title: 'PennyPath - Expense Tracker',
       category: 'Project',
-      description: 'Production-ready PL/SQL procedures, cursors, and schema transformation engine built for zero-downtime AWS RDS migrations.',
+      description: 'Personal finance and expense tracking application currently in development, built to manage daily expenses, categories, and budgets cleanly.',
       link: '#projects',
-      keywords: ['project', 'projects', 'pl/sql', 'oracle', 'sql', 'aws', 'rds', 'database', 'migration', 'etl', 'stored procedures', 'toolkit']
+      keywords: ['project', 'projects', 'pennypath', 'penny', 'expense', 'tracker', 'finance', 'budget', 'money', 'in development', 'upcoming']
+    },
+    {
+      title: 'Saiteja Portfolio & AI Assistant',
+      category: 'Project',
+      description: 'Redesigned v2.0 portfolio featuring pointer-parallax UI, interactive canvas effects, a terminal contact form via Web3Forms, and an XSS-safe conversational AI assistant.',
+      link: '#projects',
+      keywords: ['project', 'projects', 'portfolio', 'ai assistant', 'angular', 'typescript', 'tailwind', 'web3forms', 'vercel', 'canvas', 'star field', 'saitejaa.in']
     },
     {
       title: 'Food AI & Calorie Estimation',
@@ -314,20 +322,6 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
       description: 'Computer vision vehicle density tracking pipeline leveraging YOLOv7 with multithreading and 96% mAP detection accuracy.',
       link: '#projects',
       keywords: ['project', 'projects', 'traffic', 'surveillance', 'yolov7', 'opencv', 'vision', 'python', 'multithreading', 'cctv', 'analytics']
-    },
-    {
-      title: 'Library Automation & Management System',
-      category: 'Project',
-      description: 'Enterprise Java and MySQL institutional management system boosting fine calculation and issue/return efficiency by 35%.',
-      link: '#projects',
-      keywords: ['project', 'projects', 'library', 'java', 'mysql', 'jdbc', 'enterprise', 'management', 'sql optimization', 'backend']
-    },
-    {
-      title: 'Saiteja Developer Portfolio & AI Assistant',
-      category: 'Project',
-      description: 'High-performance minimalist portfolio featuring interactive star-field canvas physics, custom cursor animations, and a conversational AI Assistant with serverless email dispatch.',
-      link: '#projects',
-      keywords: ['project', 'projects', 'portfolio', 'ai assistant', 'angular', 'typescript', 'tailwind', 'vercel', 'canvas', 'star field']
     },
     {
       title: 'Intelligent Spam Classifier',
@@ -424,7 +418,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) { }
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
@@ -436,10 +430,10 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
           sessionStorage.removeItem('scrollToTopOnRefresh');
           window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
         }
-      } catch (e) {}
+      } catch (e) { }
 
       const savedTheme = localStorage.getItem('theme');
-      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      if (savedTheme === 'dark') {
         this.isDarkMode = true;
         document.documentElement.classList.add('p-dark', 'dark');
       } else {
@@ -644,7 +638,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
       if (window.location.hash !== `#${section}`) {
         try {
           history.replaceState(null, '', `#${section}`);
-        } catch (e) {}
+        } catch (e) { }
       }
     }
   }
@@ -726,10 +720,10 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
       // 3. Token-based matching
       return queryTokens.some(token => {
         const normToken = token.endsWith('s') ? token.slice(0, -1) : token;
-        return title.includes(token) || 
-               desc.includes(token) || 
-               cat.includes(token) || 
-               keywords.some(k => k.includes(token) || (normToken.length > 2 && k.includes(normToken)));
+        return title.includes(token) ||
+          desc.includes(token) ||
+          cat.includes(token) ||
+          keywords.some(k => k.includes(token) || (normToken.length > 2 && k.includes(normToken)));
       });
     });
   }

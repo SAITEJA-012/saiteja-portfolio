@@ -105,12 +105,12 @@ export class CustomCursorComponent implements AfterViewInit, OnDestroy {
   private applyParticleStyle(el: HTMLElement, index: number, size: number, q: number, isDark: boolean): void {
     if (isDark) {
       el.style.mixBlendMode = 'screen';
-      el.style.background = `radial-gradient(circle at 30% 30%, rgba(255, 255, 255, ${q * 0.9}), rgba(228, 228, 231, ${q * 0.65}), rgba(251, 113, 133, ${q * 0.35}), rgba(99, 102, 241, ${q * 0.16}), transparent)`;
-      el.style.boxShadow = `0 0 ${size * 0.8}px rgba(255, 255, 255, ${q * 0.3}), inset -1px -1px 2px rgba(244, 63, 94, ${q * 0.2}), inset 1px 1px 2px rgba(255, 255, 255, ${q * 0.35})`;
+      el.style.background = `radial-gradient(circle at 30% 30%, rgba(255, 255, 255, ${q * 0.9}), rgba(247, 216, 124, ${q * 0.65}), rgba(229, 184, 75, ${q * 0.38}), rgba(184, 134, 11, ${q * 0.18}), transparent)`;
+      el.style.boxShadow = `0 0 ${size * 0.8}px rgba(240, 196, 81, ${q * 0.32}), inset -1px -1px 2px rgba(184, 134, 11, ${q * 0.22}), inset 1px 1px 2px rgba(255, 255, 255, ${q * 0.35})`;
     } else {
       el.style.mixBlendMode = 'normal';
-      el.style.background = `radial-gradient(circle at 30% 30%, rgba(23, 23, 23, ${q * 0.85}), rgba(82, 82, 91, ${q * 0.62}), rgba(244, 63, 94, ${q * 0.3}), transparent)`;
-      el.style.boxShadow = `0 0 ${size * 0.6}px rgba(23, 23, 23, ${q * 0.2}), inset -1px -1px 2px rgba(23, 23, 23, ${q * 0.18}), inset 1px 1px 2px rgba(255, 255, 255, ${q * 0.28})`;
+      el.style.background = `radial-gradient(circle at 30% 30%, rgba(23, 23, 23, ${q * 0.82}), rgba(82, 82, 91, ${q * 0.6}), rgba(154, 107, 8, ${q * 0.36}), transparent)`;
+      el.style.boxShadow = `0 0 ${size * 0.6}px rgba(154, 107, 8, ${q * 0.22}), inset -1px -1px 2px rgba(23, 23, 23, ${q * 0.18}), inset 1px 1px 2px rgba(255, 255, 255, ${q * 0.28})`;
     }
   }
 
@@ -129,9 +129,11 @@ export class CustomCursorComponent implements AfterViewInit, OnDestroy {
     }
 
     // Check if hovering over clickable elements
-    const target = e.target as HTMLElement;
-    if (target) {
+    const target = e.target;
+    if (target instanceof Element) {
       this.isHoveringClickable = !!target.closest('a, button, [role="button"], input, textarea, select');
+    } else {
+      this.isHoveringClickable = false;
     }
   }
 

@@ -2,18 +2,18 @@
 
 <div align="center">
 
-[![Version](https://img.shields.io/badge/Version-2.0.0-e11d48?style=for-the-badge)](https://github.com/SAITEJA-012/saiteja-portfolio)
+[![Version](https://img.shields.io/badge/Version-2.0.0-b8860b?style=for-the-badge)](https://github.com/SAITEJA-012/saiteja-portfolio)
 [![Angular](https://img.shields.io/badge/Angular-21-DD0031?style=for-the-badge&logo=angular&logoColor=white)](https://angular.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Vercel](https://img.shields.io/badge/Vercel-Deployed-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://saitejaathmakuri.vercel.app)
+[![Live Demo](https://img.shields.io/badge/Live-saitejaa.in-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://saitejaa.in/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
 <br/>
 
 **Version 2.0 — A redesigned, high-performance developer portfolio built with Angular 21, Tailwind CSS, interactive pointer-parallax & Canvas effects, a terminal-style Web3Forms contact payload, and an embedded conversational AI Assistant.**
 
-[Explore Live Demo](https://saitejaathmakuri.vercel.app) • [Report Bug](https://github.com/SAITEJA-012/saiteja-portfolio/issues) • [Connect on LinkedIn](https://linkedin.com/in/saitejaathmakuri/)
+[Explore Live Demo](https://saitejaa.in/) • [Report Bug](https://github.com/SAITEJA-012/saiteja-portfolio/issues) • [Connect on LinkedIn](https://linkedin.com/in/saitejaathmakuri/)
 
 </div>
 
@@ -86,7 +86,7 @@ saiteja-portfolio/
 │   │   │   ├── custom-cursor/    # Theme-aware particle cursor trail
 │   │   │   ├── experience/       # Sticky scroll-linked career timeline
 │   │   │   ├── hero/             # Editorial hero & pointer-parallax portrait card
-│   │   │   ├── projects/         # 2-column featured projects grid
+│   │   │   ├── projects/         # Filterable 2+3 featured projects bento grid
 │   │   │   └── star-field/       # Interactive background star canvas
 │   │   └── app.component.ts      # Floating pill nav, command palette & theme toggle
 │   ├── assets/                   # Logo, favicon, icons, portrait & resume PDF
@@ -157,7 +157,7 @@ Every push to `main` triggers a production build and deployment on Vercel.
 
 ## 📬 Contact & Connect
 
-- **Live Portfolio:** [saitejaathmakuri.vercel.app](https://saitejaathmakuri.vercel.app)
+- **Live Portfolio:** [saitejaa.in](https://saitejaa.in/)
 - **Author:** Saiteja Athmakuri
 - **Email:** [saitejaa.connect@gmail.com](mailto:saitejaa.connect@gmail.com)
 - **LinkedIn:** [linkedin.com/in/saitejaathmakuri](https://linkedin.com/in/saitejaathmakuri/)

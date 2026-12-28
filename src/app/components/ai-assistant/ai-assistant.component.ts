@@ -14,16 +14,19 @@ interface ChatMessage {
   imports: [CommonModule, FormsModule],
   template: `
     <!-- Floating Minimal Trigger Button -->
-    <div class="fixed bottom-6 right-6 z-[150]">
+    <div class="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-[150]">
       <button 
+        type="button"
         (click)="toggleChat()" 
+        [attr.aria-label]="isOpen ? 'Close AI Assistant' : 'Open AI Assistant'"
+        [attr.aria-expanded]="isOpen"
         title="Ask AI Assistant"
-        class="w-12 h-12 rounded-full bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 shadow-xl flex items-center justify-center cursor-pointer hover:scale-105 active:scale-95 transition-all duration-200 border border-neutral-700/30 dark:border-neutral-300/30 group">
+        class="relative w-12 h-12 rounded-full bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 shadow-xl flex items-center justify-center cursor-pointer hover:scale-105 active:scale-95 transition-all duration-200 border border-neutral-700/30 dark:border-neutral-300/30 group">
         
-        <!-- Subtle Emerald Online Indicator (parthh.in) -->
+        <!-- Subtle Emerald Online Indicator -->
         <span class="absolute -top-0.5 -right-0.5 w-3 h-3 bg-emerald-500 rounded-full border-2 border-white dark:border-black animate-pulse"></span>
         
-        <svg *ngIf="!isOpen" class="w-5 h-5 text-[#fb7185] dark:text-[#e11d48] transition-transform duration-300 group-hover:rotate-45" viewBox="0 0 24 24" fill="currentColor">
+        <svg *ngIf="!isOpen" class="w-5 h-5 text-[#e5b84b] dark:text-[#9a6b08] transition-transform duration-300 group-hover:rotate-45" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
         </svg>
         <i *ngIf="isOpen" class="pi pi-times text-sm"></i>
@@ -32,7 +35,7 @@ interface ChatMessage {
 
     <!-- Minimal Chat Popover -->
     <div *ngIf="isOpen" 
-         class="fixed bottom-[80px] right-4 sm:right-6 z-[160] w-[320px] sm:w-[380px] h-[500px] bg-white/98 dark:bg-[#111113]/98 backdrop-blur-xl border border-[#0a0a0a14] dark:border-[#ffffff14] rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-fade-in-up font-sans">
+         class="fixed bottom-[76px] sm:bottom-[82px] right-4 sm:right-6 z-[160] w-[calc(100vw-2rem)] max-w-[380px] h-[min(500px,calc(100dvh-100px))] bg-white/98 dark:bg-[#111113]/98 backdrop-blur-xl border border-[#0a0a0a14] dark:border-[#ffffff14] rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-fade-in-up font-sans">
       
       <!-- Minimal Header -->
       <div class="px-4 py-3 bg-[#f4f4f5] dark:bg-[#18181b] border-b border-[#0a0a0a14] dark:border-[#ffffff14] flex items-center justify-between">
@@ -43,13 +46,17 @@ interface ChatMessage {
         </div>
         <div class="flex items-center gap-1">
           <button 
+            type="button"
             (click)="clearChat()" 
+            aria-label="Clear chat"
             title="Clear chat" 
             class="text-neutral-400 hover:text-red-500 dark:hover:text-red-400 text-xs p-1.5 rounded-md hover:bg-neutral-200/60 dark:hover:bg-neutral-800 transition-colors flex items-center justify-center">
             <i class="pi pi-trash text-[11px]"></i>
           </button>
           <button 
+            type="button"
             (click)="toggleChat()" 
+            aria-label="Close chat"
             title="Close" 
             class="text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 text-xs p-1.5 rounded-md hover:bg-neutral-200/60 dark:hover:bg-neutral-800 transition-colors flex items-center justify-center">
             <i class="pi pi-times text-[11px]"></i>
@@ -60,10 +67,10 @@ interface ChatMessage {
       <!-- Messages Area -->
       <div #scrollContainer class="flex-grow overflow-y-auto p-4 space-y-3 text-xs leading-relaxed">
         <div *ngFor="let msg of messages" class="flex flex-col" [ngClass]="msg.sender === 'user' ? 'items-end' : 'items-start'">
-          <div class="max-w-[85%] px-3.5 py-2 rounded-xl shadow-xs"
+          <div class="max-w-[85%] px-3.5 py-2 rounded-xl shadow-sm"
                [ngClass]="msg.sender === 'user' 
-                 ? 'bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 rounded-br-xs' 
-                 : 'bg-neutral-100 dark:bg-neutral-800/80 text-neutral-800 dark:text-neutral-200 rounded-bl-xs'">
+                 ? 'bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 rounded-br-sm' 
+                 : 'bg-neutral-100 dark:bg-neutral-800/80 text-neutral-800 dark:text-neutral-200 rounded-bl-sm'">
             <div [innerHTML]="formatMessage(msg.text)"></div>
           </div>
           <span class="text-[9px] text-neutral-400 font-mono mt-0.5 px-1">{{ msg.time }}</span>
@@ -71,29 +78,29 @@ interface ChatMessage {
 
         <div *ngIf="isTyping" class="flex items-start">
           <div class="bg-neutral-100 dark:bg-neutral-800 px-3 py-2 rounded-xl text-neutral-400 text-xs flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 bg-[#f43f5e] rounded-full animate-bounce"></span>
-            <span class="w-1.5 h-1.5 bg-[#f43f5e] rounded-full animate-bounce [animation-delay:0.2s]"></span>
-            <span class="w-1.5 h-1.5 bg-[#f43f5e] rounded-full animate-bounce [animation-delay:0.4s]"></span>
+            <span class="w-1.5 h-1.5 bg-[#b8860b] dark:bg-[#e5b84b] rounded-full animate-bounce"></span>
+            <span class="w-1.5 h-1.5 bg-[#b8860b] dark:bg-[#e5b84b] rounded-full animate-bounce [animation-delay:0.2s]"></span>
+            <span class="w-1.5 h-1.5 bg-[#b8860b] dark:bg-[#e5b84b] rounded-full animate-bounce [animation-delay:0.4s]"></span>
           </div>
         </div>
       </div>
 
       <!-- Quick Suggested Prompts in One Line -->
-      <div *ngIf="messages.length <= 4 && !isTyping" class="px-3 pb-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap">
+      <div *ngIf="messages.length <= 4 && !isTyping" class="px-3 pb-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar touch-pan-x whitespace-nowrap">
         <button (click)="askQuestion('Who is Saiteja?')" 
-                class="px-2.5 py-1 rounded-full border border-[#0a0a0a14] dark:border-[#ffffff14] text-[10px] text-zinc-600 dark:text-zinc-400 hover:border-[#f43f5e] hover:text-[#e11d48] dark:hover:text-[#fb7185] transition-colors shrink-0">
+                class="px-2.5 py-1 rounded-full border border-[#0a0a0a14] dark:border-[#ffffff14] text-[10px] text-zinc-600 dark:text-zinc-400 hover:border-[#b8860b] hover:text-[#9a6b08] dark:hover:border-[#e5b84b] dark:hover:text-[#e5b84b] transition-colors shrink-0">
           Who is Saiteja?
         </button>
         <button (click)="askQuestion('What are your projects?')" 
-                class="px-2.5 py-1 rounded-full border border-[#0a0a0a14] dark:border-[#ffffff14] text-[10px] text-zinc-600 dark:text-zinc-400 hover:border-[#f43f5e] hover:text-[#e11d48] dark:hover:text-[#fb7185] transition-colors shrink-0">
+                class="px-2.5 py-1 rounded-full border border-[#0a0a0a14] dark:border-[#ffffff14] text-[10px] text-zinc-600 dark:text-zinc-400 hover:border-[#b8860b] hover:text-[#9a6b08] dark:hover:border-[#e5b84b] dark:hover:text-[#e5b84b] transition-colors shrink-0">
           Featured Projects
         </button>
         <button (click)="askQuestion('What are his PL/SQL & Java skills?')" 
-                class="px-2.5 py-1 rounded-full border border-[#0a0a0a14] dark:border-[#ffffff14] text-[10px] text-zinc-600 dark:text-zinc-400 hover:border-[#f43f5e] hover:text-[#e11d48] dark:hover:text-[#fb7185] transition-colors shrink-0">
+                class="px-2.5 py-1 rounded-full border border-[#0a0a0a14] dark:border-[#ffffff14] text-[10px] text-zinc-600 dark:text-zinc-400 hover:border-[#b8860b] hover:text-[#9a6b08] dark:hover:border-[#e5b84b] dark:hover:text-[#e5b84b] transition-colors shrink-0">
           Technical Skills
         </button>
         <button (click)="askQuestion('How can I contact Saiteja?')" 
-                class="px-2.5 py-1 rounded-full border border-[#0a0a0a14] dark:border-[#ffffff14] text-[10px] text-zinc-600 dark:text-zinc-400 hover:border-[#f43f5e] hover:text-[#e11d48] dark:hover:text-[#fb7185] transition-colors shrink-0">
+                class="px-2.5 py-1 rounded-full border border-[#0a0a0a14] dark:border-[#ffffff14] text-[10px] text-zinc-600 dark:text-zinc-400 hover:border-[#b8860b] hover:text-[#9a6b08] dark:hover:border-[#e5b84b] dark:hover:text-[#e5b84b] transition-colors shrink-0">
           Contact Info
         </button>
       </div>
@@ -107,12 +114,14 @@ interface ChatMessage {
           (input)="adjustHeight()"
           rows="1"
           placeholder="What’s on your mind?" 
-          class="flex-grow bg-white dark:bg-[#111113] text-[#171717] dark:text-[#ededed] placeholder-zinc-400 text-xs px-3 py-2 rounded-lg border border-[#0a0a0a14] dark:border-[#ffffff14] focus:outline-none focus:border-[#f43f5e] dark:focus:border-[#fb7185] cursor-text caret-[#f43f5e] resize-none max-h-24 leading-relaxed font-sans"
+          class="flex-grow bg-white dark:bg-[#111113] text-[#171717] dark:text-[#ededed] placeholder-zinc-400 text-base sm:text-xs px-3 py-2 rounded-lg border border-[#0a0a0a14] dark:border-[#ffffff14] focus:outline-none focus:border-[#b8860b] dark:focus:border-[#e5b84b] cursor-text caret-[#b8860b] dark:caret-[#e5b84b] resize-none max-h-24 leading-relaxed font-sans"
         ></textarea>
         <button 
+          type="button"
           (click)="sendMessage()" 
+          aria-label="Send message"
           [disabled]="!userInput.trim()"
-          class="w-8 h-8 rounded-lg bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 flex items-center justify-center disabled:opacity-30 transition-opacity shrink-0 mb-0.5">
+          class="w-9 h-9 sm:w-8 sm:h-8 rounded-lg bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 flex items-center justify-center disabled:opacity-30 transition-opacity shrink-0 mb-0.5">
           <i class="pi pi-arrow-up text-xs"></i>
         </button>
       </div>
@@ -563,7 +572,7 @@ export class AiAssistantComponent implements AfterViewChecked {
     return escaped
       .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (match, label: string, url: string) => {
         if (/^(https?:\/\/|mailto:|assets\/)/i.test(url)) {
-          return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="text-[#e11d48] dark:text-[#fb7185] underline underline-offset-2 hover:opacity-80">${label}</a>`;
+          return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="text-[#9a6b08] dark:text-[#e5b84b] underline underline-offset-2 hover:opacity-80">${label}</a>`;
         }
         return match;
       })
@@ -641,14 +650,13 @@ export class AiAssistantComponent implements AfterViewChecked {
     }
 
     // 5. Projects / Selected Work / Research / Specific projects
-    if (q.includes('project') || q.includes('apps') || q.includes('food') || q.includes('traffic') || q.includes('yolo') || q.includes('spam') || q.includes('library') || q.includes('portfolio') || q.includes('research') || q.includes('icmdri') || q.includes('what has he built') || q.includes('what did he build') || (q.includes('work') && !q.includes('where does he work') && !q.includes('shipconsole'))) {
+    if (q.includes('project') || q.includes('apps') || q.includes('pennypath') || q.includes('expense') || q.includes('tracker') || q.includes('food') || q.includes('traffic') || q.includes('yolo') || q.includes('spam') || q.includes('portfolio') || q.includes('research') || q.includes('icmdri') || q.includes('what has he built') || q.includes('what did he build') || (q.includes('work') && !q.includes('where does he work') && !q.includes('shipconsole'))) {
       return "🚀 **Saiteja's Featured Projects:**\n\n" +
-             "1. **Enterprise PL/SQL Migration Toolkit:** Automated zero-downtime schema & ETL migration engine for AWS RDS migrations.\n" +
-             "2. **Food AI & Calorie Estimation:** Published research at ICMDRI (Top 15% innovation) with MobileNetV2 (92% accuracy).\n" +
-             "3. **Real-Time Traffic Surveillance:** YOLOv7 vehicle tracking pipeline with 96% detection mAP and multithreading.\n" +
-             "4. **Library Automation System:** Institutional Java & MySQL management system (+35% operational efficiency).\n" +
-             "5. **Developer Portfolio & AI Assistant:** Angular 21, Tailwind CSS, Canvas physics & conversational AI assistant (Live on Vercel).\n" +
-             "6. **Intelligent Spam Classifier:** Machine Learning NLP pipeline with TF-IDF and ensemble classifiers (98.4% precision).";
+             "1. **PennyPath - Expense Tracker *(In Development)*:** Personal finance & budgeting app currently under active development for tracking daily expenses and spending categories.\n" +
+             "2. **Developer Portfolio & AI Assistant (v2.0):** Angular 21, Tailwind CSS, Canvas physics, Web3Forms terminal & conversational AI assistant (Live at [saitejaa.in](https://saitejaa.in/)).\n" +
+             "3. **Food AI & Calorie Estimation:** Published research at ICMDRI (Top 15% innovation) with MobileNetV2 (92% accuracy).\n" +
+             "4. **Real-Time Traffic Surveillance:** YOLOv7 vehicle tracking pipeline with 96% detection mAP and multithreading.\n" +
+             "5. **Intelligent Spam Classifier:** Machine Learning NLP pipeline with TF-IDF and ensemble classifiers (98.4% precision).";
     }
 
     // 5. Skills / Tech Stack / Database / Backend

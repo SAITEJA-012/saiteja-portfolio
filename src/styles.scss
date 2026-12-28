@@ -4,41 +4,41 @@
 @import "primeicons/primeicons.css";
 
 /* ==========================================================================
-   PARTHH.IN-INSPIRED OBSIDIAN & EDITORIAL DESIGN SYSTEM
-   (Previous gold palette kept commented below for quick revert if needed)
+   OBSIDIAN & METALLIC GOLD EDITORIAL DESIGN SYSTEM
+   Matched to the SA gold monogram logo
    Light: #fafafa / #ffffff / #171717  |  Dark: #000000 / #111113 / #ededed
    ========================================================================== */
 
 :root {
-    /* Accent tokens (Parth palette — chili coral + multi-stop gradient) */
-    --accent: #e11d48;
-    --accent-light: #ef4444;
-    --accent-bright: #f43f5e;
-    --chili-400: #ef4444;
-    --chili-500: #cd1c18;
-    --editorial-gradient: linear-gradient(288deg, #ff8000, #ff00cc 53.24%, #0044ff);
+    /* Accent tokens (Burnished Gold — contrast-safe on light backgrounds) */
+    --accent: #9a6b08;
+    --accent-light: #b8860b;
+    --accent-bright: #d99b1c;
+    --bronze-400: #b8860b;
+    --gold-500: #9a6b08;
+    --editorial-gradient: linear-gradient(110deg, #7c5206, #b8860b 50%, #d99b1c);
 
-    /* Legacy variable aliases mapped to Parth palette (easy revert to gold) */
-    --gold: #171717;        /* prev gold: #b38e2e */
-    --gold-light: #ef4444;  /* prev gold: #d4af37 */
-    --gold-bright: #f43f5e; /* prev gold: #dfc378 */
-    --gold-rgb: 23, 23, 23; /* prev gold: 179, 142, 46 */
+    /* Legacy variable aliases mapped to Metallic Gold palette */
+    --gold: #9a6b08;
+    --gold-light: #b8860b;
+    --gold-bright: #d99b1c;
+    --gold-rgb: 154, 107, 8;
 
-    --bg-page: #fafafa;          /* prev: #faf9f6 */
+    --bg-page: #fafafa;
     --bg-surface: #ffffff;
-    --bg-surface-subtle: #f4f4f5;/* prev: #f4f3ef */
+    --bg-surface-subtle: #f4f4f5;
     --border-color: #0a0a0a14;
     --border-hover: #0a0a0a29;
 
-    --text-primary: #171717;     /* prev: #121212 */
-    --text-secondary: #52525b;   /* prev: #5a5a58 */
-    --text-muted: #71717a;       /* prev: #8c8c88 */
+    --text-primary: #171717;
+    --text-secondary: #52525b;
+    --text-muted: #71717a;
 
     --color-bg: var(--bg-page);
     --color-text: var(--text-primary);
     --primary-color: var(--accent);
 
-    /* Side Guardrails (exact parthh.in tokens) */
+    /* Side Guardrails */
     --guardrail-page-max: 1780px;
     --guardrail-offset: max(0px, calc((100vw - var(--guardrail-page-max)) / 2));
     --guardrail-width: clamp(40px, 5.0vw, 82px);
@@ -55,23 +55,23 @@
 }
 
 .p-dark {
-    /* Accent tokens (Parth dark palette) */
-    --accent: #fb7185;
-    --accent-light: #f43f5e;
-    --accent-bright: #fda4af;
-    --chili-400: #fb7185;
-    --chili-500: #f43f5e;
-    --editorial-gradient: linear-gradient(288deg, #ff8000, #ff00cc 53.24%, #0044ff);
+    /* Accent tokens (Metallic Gold & Champagne — dark mode) */
+    --accent: #e5b84b;
+    --accent-light: #f0c451;
+    --accent-bright: #f7d87c;
+    --bronze-400: #f0c451;
+    --gold-500: #e5b84b;
+    --editorial-gradient: linear-gradient(110deg, #b8860b, #f0c451 45%, #fff0b3 70%, #d9971e);
 
-    /* Legacy variable aliases mapped to Parth dark palette */
-    --gold: #fb7185;        /* prev gold: #dfc378 */
-    --gold-light: #f43f5e;  /* prev gold: #f3df9b */
-    --gold-bright: #fda4af; /* prev gold: #f9ecc2 */
-    --gold-rgb: 251, 113, 133;
+    /* Legacy variable aliases mapped to dark Metallic Gold palette */
+    --gold: #e5b84b;
+    --gold-light: #f0c451;
+    --gold-bright: #f7d87c;
+    --gold-rgb: 229, 184, 75;
 
-    --bg-page: #000000;          /* prev: #0a0a0a */
-    --bg-surface: #111113;       /* prev: #121212 */
-    --bg-surface-subtle: #18181b;/* prev: #181818 */
+    --bg-page: #000000;
+    --bg-surface: #111113;
+    --bg-surface-subtle: #18181b;
     --border-color: #ffffff14;
     --border-hover: #ffffff24;
 
@@ -83,11 +83,11 @@
     --color-text: var(--text-primary);
     --primary-color: var(--accent);
 
-    /* Side Guardrails (exact parthh.in dark tokens) */
+    /* Side Guardrails (dark tokens) */
     --guardrail-pattern: #27272a;
     --guardrail-border: #ffffff1f;
 
-    /* Floating Navbar Tokens (parthh.in dark glass) */
+    /* Floating Navbar Tokens (dark glass) */
     --nav-glass-bg: rgba(17, 17, 19, 0.72);
     --nav-glass-border: rgba(255, 255, 255, 0.12);
     --nav-glass-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -123,7 +123,7 @@ body {
     color: #ededed;
 }
 
-/* Scrollbar (exact parthh.in styling) */
+/* Scrollbar */
 ::-webkit-scrollbar {
     width: 6px;
 }
@@ -177,7 +177,7 @@ html.dark,
     background-size: 24px 24px;
 }
 
-/* Subtle emerald availability pulse dot (parthh.in status dot) */
+/* Subtle emerald availability pulse dot */
 .gold-pulse-dot {
     position: relative;
     display: inline-block;
@@ -207,7 +207,7 @@ body {
 }
 
 /* ==========================================================================
-   CRAFT & TASTE POLISH (ashishgogula.in/taste principles)
+   TYPOGRAPHY & FOCUS POLISH
    - Balanced title wraps (paragraphs stay natural)
    - Clear descender-safe underlines (0.25em offset)
    - Crisp focus ring with 2px of air around interactive controls
@@ -328,18 +328,18 @@ code, kbd, pre, .font-mono {
         transform: none !important;
         transition: none !important;
     }
-    .parth-nav-indicator,
-    .parth-nav-link,
-    .parth-icon-btn,
-    .parth-cmd-btn,
-    .parth-social-icon {
+    .nav-indicator,
+    .nav-link,
+    .nav-icon-btn,
+    .cmd-trigger-btn,
+    .social-icon-link {
         transition: none !important;
         animation: none !important;
     }
 }
 
 /* ==========================================================================
-   SIDE GUARDRAILS (exact parthh.in diagonal strips, opaque against star field)
+   SIDE GUARDRAILS (diagonal strips, opaque against star field)
    ========================================================================== */
 .guardrail-frame {
     position: fixed;
@@ -442,9 +442,9 @@ section[id] {
 }
 
 /* ==========================================================================
-   FLOATING PILL NAVBAR (parthh.in style + overshoot spring indicator)
+   FLOATING PILL NAVBAR (overshoot spring active indicator)
    ========================================================================== */
-.parth-header-scrim {
+.header-scrim {
     position: fixed;
     top: 0;
     left: 0;
@@ -464,7 +464,7 @@ section[id] {
     -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
 }
 
-.p-dark .parth-header-scrim {
+.p-dark .header-scrim {
     background: linear-gradient(
         to bottom,
         rgba(0, 0, 0, 0.78) 0%,
@@ -473,7 +473,7 @@ section[id] {
     );
 }
 
-.parth-nav-glass {
+.nav-glass {
     background: var(--nav-glass-bg);
     border: 1px solid var(--nav-glass-border);
     box-shadow: var(--nav-glass-shadow);
@@ -482,7 +482,7 @@ section[id] {
     transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.parth-nav-indicator {
+.nav-indicator {
     position: absolute;
     top: 6px;
     bottom: 6px;
@@ -496,7 +496,7 @@ section[id] {
     z-index: 0;
 }
 
-.parth-nav-indicator.is-ready {
+.nav-indicator.is-ready {
     opacity: 1;
     transition:
         transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
@@ -506,52 +506,52 @@ section[id] {
         opacity 0.2s ease;
 }
 
-.parth-nav-link {
+.nav-link {
     color: var(--text-secondary);
     transition: color 0.25s ease, background-color 0.2s ease;
 }
 
-.parth-nav-link:not(.is-active):hover {
+.nav-link:not(.is-active):hover {
     color: var(--text-primary);
     background-color: var(--nav-hover-bg);
 }
 
-.parth-nav-link.is-active {
+.nav-link.is-active {
     color: #ffffff;
     font-weight: 500;
 }
 
-.p-dark .parth-nav-link.is-active {
+.p-dark .nav-link.is-active {
     color: #0a0a0a;
 }
 
-.parth-icon-btn {
+.nav-icon-btn {
     transition: background-color 0.2s ease, color 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.parth-icon-btn:hover {
+.nav-icon-btn:hover {
     background-color: var(--nav-hover-bg);
 }
 
-.parth-icon-btn:active {
+.nav-icon-btn:active {
     transform: scale(0.92);
 }
 
-.parth-cmd-btn {
+.cmd-trigger-btn {
     transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
-.parth-cmd-btn:hover {
+.cmd-trigger-btn:hover {
     border-color: var(--border-hover);
     transform: scale(1.05);
 }
 
-.parth-cmd-btn:active {
+.cmd-trigger-btn:active {
     transform: scale(0.94);
 }
 
-/* Footer social icons (exact parthh.in whileHover y:-3 scale:1.1 / whileTap scale:0.9) */
-.parth-social-icon {
+/* Footer social icons */
+.social-icon-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -561,16 +561,16 @@ section[id] {
     will-change: transform, color;
 }
 
-.parth-social-icon:hover {
+.social-icon-link:hover {
     transform: translateY(-3px) scale(1.1);
 }
 
-.parth-social-icon:active {
+.social-icon-link:active {
     transform: scale(0.9);
 }
 
 /* ==========================================================================
-   CIRCULAR CLIP-PATH THEME TRANSITION (parthh.in reveal effect)
+   CIRCULAR CLIP-PATH THEME TRANSITION (reveal effect)
    ========================================================================== */
 html.theme-transitioning,
 html.theme-transitioning body,
@@ -603,9 +603,9 @@ html.theme-transitioning * {
 }
 
 /* ==========================================================================
-   HERO TYPOGRAPHY, EDITORIAL GRADIENT & STICKER PORTRAIT ANIMATIONS
+   HERO TYPOGRAPHY, EDITORIAL GRADIENT & PORTRAIT CARD ANIMATIONS
    ========================================================================== */
-.parth-hero-wordmark {
+.hero-wordmark {
     font-family: 'Outfit', sans-serif;
     font-weight: 800;
     letter-spacing: -0.045em;
@@ -615,12 +615,12 @@ html.theme-transitioning * {
     color: #171717;
 }
 
-.p-dark .parth-hero-wordmark {
+.p-dark .hero-wordmark {
     color: #ffffff;
-    text-shadow: 0 0 64px rgba(255, 255, 255, 0.16);
+    text-shadow: 0 0 64px rgba(229, 184, 75, 0.14);
 }
 
-.parth-editorial-italic {
+.editorial-italic {
     font-family: 'Instrument Serif', Georgia, serif;
     font-style: italic;
     font-weight: 400;
@@ -667,65 +667,65 @@ html.theme-transitioning * {
     box-shadow: 4px 4px 0px #000000, 0 0 0 1px rgba(255, 255, 255, 0.14);
 }
 
-.sakshi-card {
+.portrait-card {
     border: 3px solid #15121a;
     box-shadow: 7px 7px 0px #15121a;
     border-radius: 2rem;
     background: #faf7f0;
 }
 
-.p-dark .sakshi-card {
+.p-dark .portrait-card {
     border: 3px solid #15121a;
-    box-shadow: 8px 8px 0px rgba(255, 255, 255, 0.14), 0 24px 60px rgba(0, 0, 0, 0.65);
+    box-shadow: 8px 8px 0px rgba(229, 184, 75, 0.18), 0 24px 60px rgba(0, 0, 0, 0.65);
     border-radius: 2rem;
     background: #faf7f0;
 }
 
-.sakshi-badge-cream {
+.badge-cream {
     background: #faf7f0;
     border: 2.5px solid #15121a;
     color: #15121a;
     box-shadow: 3px 3px 0px #15121a;
 }
 
-.sakshi-badge-mint {
+.badge-mint {
     background: #8eebc4;
     border: 2.5px solid #15121a;
     color: #15121a;
     box-shadow: 3px 3px 0px #15121a;
 }
 
-.sakshi-badge-pink {
+.badge-pink {
     background: #ff9ec7;
     border: 2.5px solid #15121a;
     color: #15121a;
     box-shadow: 3px 3px 0px #15121a;
 }
 
-.sakshi-badge-lavender {
+.badge-lavender {
     background: #c4b1fb;
     border: 2.5px solid #15121a;
     color: #15121a;
     box-shadow: 3px 3px 0px #15121a;
 }
 
-.sakshi-badge-yellow {
+.badge-yellow {
     background: #ffd95a;
     border: 2.5px solid #15121a;
     color: #15121a;
     box-shadow: 3px 3px 0px #15121a;
 }
 
-.p-dark .sakshi-badge-cream,
-.p-dark .sakshi-badge-mint,
-.p-dark .sakshi-badge-pink,
-.p-dark .sakshi-badge-lavender,
-.p-dark .sakshi-badge-yellow {
+.p-dark .badge-cream,
+.p-dark .badge-mint,
+.p-dark .badge-pink,
+.p-dark .badge-lavender,
+.p-dark .badge-yellow {
     box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 
-/* Sakshi Patel mouse-driven 3D parallax & layered floating stickers (no light sheen) */
-.sakshi-px {
+/* Pointer-driven 3D parallax & layered floating sticker badges */
+.parallax-layer {
     transform: translate3d(
         calc(var(--mx, 0) * var(--d, 0) * 1px),
         calc(var(--my, 0) * var(--d, 0) * 1px),
@@ -734,7 +734,7 @@ html.theme-transitioning * {
     will-change: transform;
 }
 
-.sakshi-tilt {
+.tilt-card {
     transform: perspective(900px)
         rotateX(calc(var(--my, 0) * -8deg))
         rotateY(calc(var(--mx, 0) * 10deg))
@@ -742,7 +742,7 @@ html.theme-transitioning * {
     will-change: transform;
 }
 
-.sakshi-img-parallax {
+.portrait-img-parallax {
     transform: scale(1.07) translate3d(
         calc(var(--mx, 0) * -8px),
         calc(var(--my, 0) * -8px),
@@ -751,12 +751,12 @@ html.theme-transitioning * {
     will-change: transform;
 }
 
-.sakshi-float {
-    animation: sakshi-float var(--t, 7s) ease-in-out infinite;
+.badge-float {
+    animation: badge-float var(--t, 7s) ease-in-out infinite;
     animation-delay: var(--dl, 0s);
 }
 
-@keyframes sakshi-float {
+@keyframes badge-float {
     0%, 100% {
         transform: translateY(0) rotate(var(--r, 0deg));
     }
@@ -766,11 +766,11 @@ html.theme-transitioning * {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .sakshi-float {
+    .badge-float {
         animation: none !important;
     }
-    .sakshi-px,
-    .sakshi-tilt {
+    .parallax-layer,
+    .tilt-card {
         transform: rotate(var(--r, 0deg)) !important;
     }
 }
@@ -801,12 +801,28 @@ html.theme-transitioning * {
     animation: sticker-float 7s ease-in-out 0.6s infinite;
 }
 
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fade-in-up 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .animate-slow-spin,
     .animate-sticker-float,
     .animate-sticker-float-delayed,
     .animate-sticker-float-slow,
-    .parth-editorial-italic {
+    .animate-fade-in-up,
+    .editorial-italic {
         animation: none !important;
     }
 }
